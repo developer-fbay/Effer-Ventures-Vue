@@ -532,9 +532,17 @@ Visitor fills the form
     fails, the run errors, n8n answers 500, and the site retries and then shows the visitor the
     failed popup (or uses the Slack fallback). The workflow's error workflow ("Error Catch") also
     fires.
-  - **Valid lead?** checks first name, last name and message are present and the email matches
-    `name@domain.tld`. Anything else gets **Respond invalid** (400). The site checks more
-    strictly first, so this only catches requests that skipped the site.
+  - **Valid lead?** repeats every check the site makes, so a lead the site accepts always passes:
+    - first name, last name and message present (after trimming)
+    - email matches `name@domain.tld`
+    - lengths: names up to 100, email up to 200, message up to 5000
+    - phone empty, or 6 to 30 of digits, spaces and `+ ( ) - .`
+    - no web address or `<` `>` in the names
+    - at most 3 links in the message
+
+    Anything else gets **Respond invalid** (400). Keep these in step with
+    `server/api/contact.post.ts` when either changes. To test the check without posting to
+    Slack, use n8n's test run with pinned data: the Slack node is pinned, so nothing is sent.
 - **Edit Fields** escapes `& < >` in every field, so visitor text can't ping `@channel` or add
   Slack links.
 - Use the node's **Production URL**. The Test URL only works while the editor is listening.
