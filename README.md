@@ -25,16 +25,22 @@ and add these as encrypted environment variables:
 
 - `NUXT_CONTACT_WEBHOOK_URL`: the n8n webhook's Production URL
 - `NUXT_CONTACT_WEBHOOK_AUTH_HEADER` and `NUXT_CONTACT_WEBHOOK_AUTH_VALUE`: the header name
-  (`X-Webhook-Secret`) and value of the n8n webhook's Header Auth. Without them n8n refuses the
-  message.
+  (`X-Webhook-Secret`) and value of the n8n webhook's Header Auth. Required: without them the
+  form refuses to send.
+- Optional: `NUXT_CONTACT_FORM_SECRET` (a long random string that signs the anti-spam form
+  token; the webhook auth value is used if it's missing) and `NUXT_CONTACT_FALLBACK_SLACK_URL`
+  (a Slack incoming webhook that gets the lead if n8n doesn't answer).
 
 ## Where things are
 
 - `app.vue`: the whole page (markup and behaviour). Sections in order: header (with the
   mobile menu), hero, What we do, Our group (Current and Exited), Our team, Join us,
   Contact (with the thank-you and failed popups), footer.
-- `server/api/contact.post.ts`: the contact form route. Checks the fields, drops spam caught
-  by the hidden honeypot field, and forwards the message to the n8n webhook.
+- `server/api/contact.post.ts`: the contact form route. Checks the fields, blocks spam (hidden
+  honeypot field, signed form token with a 3-second minimum, same-site check, links limit),
+  rate-limits each IP, and forwards the message to the n8n webhook with retries and an optional
+  Slack fallback. `server/api/contact-token.get.ts` issues the token and
+  `server/utils/contactGuard.ts` holds the shared helpers.
 - `assets/css/site.css`: layout, responsive breakpoints and animations.
 - `public/images/`: illustrations; `public/images/logos/` the group company logos (colour for
   the cards, white for the footer); `public/images/team/` the black-and-white team cut-outs.
@@ -60,8 +66,9 @@ and add these as encrypted environment variables:
 
 ## Still to do
 
-- Contact form: add a Cloudflare rate-limiting rule on `/api/contact`; confirm with Codi where
-  the n8n flow sends each message.
+- Contact form: add a Cloudflare rate-limiting rule on `/api/contact` once the custom domain is
+  on Cloudflare (the in-code limit is per isolate, so best effort); confirm with Codi where the
+  n8n flow sends each message.
 - Team: a sharper photo for Suvaal (the current one is very low resolution) and Alex's real
   LinkedIn link.
 - Self-host Circular as WOFF2 (Figtree is a stand-in for now).

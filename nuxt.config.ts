@@ -9,11 +9,13 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: false },
   css: ['~/assets/css/site.css'],
-  // Server-only settings for the contact form, filled from NUXT_CONTACT_WEBHOOK_* environment variables.
+  // Server-only settings for the contact form, filled from NUXT_CONTACT_* environment variables.
   runtimeConfig: {
     contactWebhookUrl: '',
     contactWebhookAuthHeader: '',
     contactWebhookAuthValue: '',
+    contactFormSecret: '',        // optional: signs the form token (falls back to the webhook auth value)
+    contactFallbackSlackUrl: '',  // optional: Slack incoming webhook used when n8n does not answer
   },
   app: {
     head: {

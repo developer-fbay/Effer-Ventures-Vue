@@ -346,15 +346,15 @@
 <p style="font-size: 16px;">Wembley Square, 40 Solan Road<br>Gardens, Cape Town<br>8001</p>
 </div>
 </div>
-<form action="/api/contact" method="post" @submit.prevent="submitContact" style="display: flex; flex-direction: column; gap: 20px;">
+<form action="/api/contact" method="post" @submit.prevent="submitContact" @focusin.once="prepContact" style="display: flex; flex-direction: column; gap: 20px;">
 <p style="font-size: clamp(19px, 1.45vw, 23px); line-height: 1.7; color: #58595B;">Get in touch with us at <a class="chip chip-mail" href="mailto:enquiries@effer-ventures.com">enquiries@effer-ventures.com</a>, or fill in the form below.</p>
 <label class="hp" aria-hidden="true">Leave this empty<input type="text" name="ev_hp" tabindex="-1" autocomplete="off"></label>
 <div class="fields">
-<label class="field"><span style="font-size: 15px; color: #00123D; font-weight: 400;">First name<span aria-hidden="true" style="color: #FF66CC;"> *</span></span><input type="text" required name="first_name" autocomplete="given-name"></label>
-<label class="field"><span style="font-size: 15px; color: #00123D; font-weight: 400;">Last name<span aria-hidden="true" style="color: #FF66CC;"> *</span></span><input type="text" required name="last_name" autocomplete="family-name"></label>
-<label class="field"><span style="font-size: 15px; color: #00123D; font-weight: 400;">Email<span aria-hidden="true" style="color: #FF66CC;"> *</span></span><input type="email" required name="email" autocomplete="email"></label>
-<label class="field"><span style="font-size: 15px; color: #00123D; font-weight: 400;">Phone number</span><input type="tel" name="phone" autocomplete="tel"></label>
-<label class="field full"><span style="font-size: 15px; color: #00123D; font-weight: 400;">Message<span aria-hidden="true" style="color: #FF66CC;"> *</span></span><textarea required name="message" rows="4"></textarea></label>
+<label class="field"><span style="font-size: 15px; color: #00123D; font-weight: 400;">First name<span aria-hidden="true" style="color: #FF66CC;"> *</span></span><input type="text" required name="first_name" autocomplete="given-name" maxlength="100"></label>
+<label class="field"><span style="font-size: 15px; color: #00123D; font-weight: 400;">Last name<span aria-hidden="true" style="color: #FF66CC;"> *</span></span><input type="text" required name="last_name" autocomplete="family-name" maxlength="100"></label>
+<label class="field"><span style="font-size: 15px; color: #00123D; font-weight: 400;">Email<span aria-hidden="true" style="color: #FF66CC;"> *</span></span><input type="email" required name="email" autocomplete="email" maxlength="200"></label>
+<label class="field"><span style="font-size: 15px; color: #00123D; font-weight: 400;">Phone number</span><input type="tel" name="phone" autocomplete="tel" maxlength="30" pattern="[0-9+\(\)\-.\s]{6,30}" title="Digits, spaces and + ( ) - only"></label>
+<label class="field full"><span style="font-size: 15px; color: #00123D; font-weight: 400;">Message<span aria-hidden="true" style="color: #FF66CC;"> *</span></span><textarea required name="message" rows="4" maxlength="5000"></textarea></label>
 </div>
 <button class="btn" type="submit" :disabled="contactSending" :aria-busy="contactSending" style="align-self: flex-start;">{{ contactSending ? 'Sending…' : 'Submit' }}</button>
 </form>
@@ -957,23 +957,49 @@ export default {
     d.setAttribute('aria-hidden', 'true');
     if (this.failReturn && this.failReturn.focus) this.failReturn.focus({ preventScroll: true });
     },
+    // Fetch a signed form token the first time the visitor touches the form (see
+    // server/utils/contactGuard.ts). Tokens are reused until they are 23 hours old.
+    prepContact() {
+      if (this.evToken && Date.now() - this.evTokenAt < 23 * 3600e3) return Promise.resolve()
+      if (!this.evTokenP) {
+        this.evTokenP = fetch('/api/contact-token', { cache: 'no-store' })
+          .then(r => r.json())
+          .then(out => { if (out && out.token) { this.evToken = out.token; this.evTokenAt = Date.now() } })
+          .catch(() => {})
+          .finally(() => { this.evTokenP = null })
+      }
+      return this.evTokenP
+    },
     async submitContact(e) {
       if (this.contactSending) return
       const form = e.target
       const data = Object.fromEntries(new FormData(form))
       this.contactSending = true
+      const ctrl = new AbortController()
+      const timer = setTimeout(() => ctrl.abort(), 35000)   // the server retries n8n for up to ~27s
       try {
+        await this.prepContact()
+        // the server ignores messages sent within 3s of the token, so a very quick visitor waits
+        const wait = this.evTokenAt + 3300 - Date.now()
+        if (this.evToken && wait > 0) await new Promise(r => setTimeout(r, wait))
+        data.ev_t = this.evToken || ''
         const res = await fetch('/api/contact', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(data),
+          signal: ctrl.signal,
         })
         const out = await res.json().catch(() => ({}))
-        if (!res.ok || !out.ok) { this.openFail(out.message); return }
+        if (!res.ok || !out.ok) {
+          if (res.status === 400) this.evToken = ''           // a stale token: get a fresh one next time
+          this.openFail(out.message)
+          return
+        }
         this.openThanks()
       } catch (err) {
         this.openFail()
       } finally {
+        clearTimeout(timer)
         this.contactSending = false
       }
     },

@@ -13,7 +13,7 @@ the contact form reaches n8n. For running and deploying, see `README.md`.
 | Page | One page: `app.vue` holds all markup and behaviour |
 | Styles | `assets/css/site.css` (plus inline styles in `app.vue`) |
 | Images | `public/images/`, with `logos/` and `team/` subfolders |
-| Server | `server/api/contact.post.ts`, the only server code |
+| Server | `server/api/contact.post.ts` and `contact-token.get.ts` (contact form), with helpers in `server/utils/contactGuard.ts` |
 | Hosting | Cloudflare Pages (`cloudflare_pages` Nitro preset). The home page is prerendered to static HTML; `/api/contact` runs as a Pages Function |
 | Font | Figtree from Google Fonts, standing in for Circular until it is self-hosted |
 | Icons | `@lucide/vue`, for the slim header's three icons (stroke width 1.25) |
@@ -32,6 +32,8 @@ section components is on the to-do list (section 9).
 app.vue                     the whole page: <template> markup + <script> behaviour
 assets/css/site.css         layout, breakpoints, keyframes, hover and transition rules
 server/api/contact.post.ts  contact form route -> n8n webhook
+server/api/contact-token.get.ts  signed form token (anti-spam)
+server/utils/contactGuard.ts     token signing, rate limit and duplicate check
 public/images/              illustrations (hero art is inline SVG, not a file)
 public/images/logos/        group logos: colour (cards) and -white (footer)
 public/images/team/         black-and-white team cut-outs (transparent PNG)
@@ -390,15 +392,24 @@ All scroll listeners are passive and throttled to one update per animation frame
 ## 5. Contact form: end to end
 
 ```
+Visitor clicks into the form
+  -> prepContact(): GET /api/contact-token (a signed timestamp)
 Visitor fills the form
-  -> browser checks required fields (first name, last name, email, message)
-  -> submitContact(): button shows "Sending…", POST /api/contact (JSON)
+  -> browser checks required fields, lengths and the phone format
+  -> submitContact(): button shows "Sending…"; waits until the token is 3.3s old if needed;
+     POST /api/contact (JSON, with the token as ev_t; gives up after 35s)
        -> server/api/contact.post.ts
-            honeypot filled?          -> reply ok, send nothing
-            fields invalid?           -> 400 { ok: false, message: "Please add …" }
-            NUXT_CONTACT_WEBHOOK_URL? -> POST to the n8n webhook (10s timeout)
-               n8n answers 2xx        -> 200 { ok: true }
-               error / timeout        -> 502 { ok: false, message: "We could not send … email us" }
+            Origin from another site?  -> 403 { ok: false }
+            honeypot filled?           -> 200 { ok: true }, send nothing
+            token missing or forged?   -> 400 "please refresh the page" (no-JS post: HTML page)
+            token under 3s old?        -> 200 { ok: true }, send nothing
+            fields invalid?            -> 400 { ok: false, message: "Please add …" }
+            same email + message sent in the last 10 min? -> 200 { ok: true }, not resent
+            4th message from this IP in 10 min?            -> 429 "please wait a few minutes"
+            POST to the n8n webhook, up to 3 tries (8s each, 0.6s then 1.8s apart)
+               n8n answers 2xx         -> 200 { ok: true }
+               all tries failed        -> Slack fallback webhook, if set -> 200 { ok: true }
+               otherwise               -> 502 "We could not send … email us"
   -> ok:   form clears, thank-you popup
   -> fail: "Message not sent" popup with the message; the form keeps what they typed
 ```
@@ -409,23 +420,41 @@ Visitor fills the form
   button. The browser runs its own required-field and email checks first.
 - **Required fields**: first name, last name, email and message, marked with a pink asterisk.
   Phone is optional.
+- **Browser checks**: `maxlength` on every field (the same limits as the server) and a `pattern`
+  on phone (digits, spaces and `+ ( ) - .`, 6 to 30 characters). The pattern escapes `(` and `)`
+  because browsers compile `pattern` in the strict regex `v` mode, where bare brackets in a
+  character class are an error and the check would be skipped.
 - **Honeypot**: a hidden `ev_hp` field (`.hp`, moved off screen, `tabindex="-1"`,
   `aria-hidden`). People never fill it; bots usually do.
   - Don't give it a name or label that browser autofill recognises ("company", "website",
     "address", …). Chrome ignores `autocomplete="off"` for address data and fills off-screen
     fields too, so a real visitor's message would be dropped and they'd still see "Thank you!".
+- **`prepContact()`**: runs on the form's first `focusin`. Fetches a token from
+  `/api/contact-token` and keeps it (`evToken`, `evTokenAt`) for 23 hours.
 - **`submitContact(e)`**:
   1. Collects the fields with `FormData`.
   2. Sets `contactSending = true`, which disables the button and changes it to "Sending…".
-  3. POSTs JSON to `/api/contact`.
-  4. Calls `openThanks()` or `openFail(message)` depending on the reply.
-  5. A network error also opens the failed popup.
+  3. Makes sure it has a token, and if the token is under 3.3 seconds old, waits out the rest,
+     so a quick visitor is never mistaken for a bot.
+  4. POSTs JSON to `/api/contact` with the token as `ev_t`. An `AbortController` gives up after
+     35 seconds (the server can take up to about 27 seconds when it retries n8n).
+  5. Calls `openThanks()` or `openFail(message)` depending on the reply. A 400 also throws the
+     token away, so the next try gets a fresh one.
+  6. A network error or timeout also opens the failed popup.
 
 ### Server route (`server/api/contact.post.ts`)
 
 - **Input**: JSON with `first_name`, `last_name`, `email`, `phone`, `message`, `ev_hp` (the
-  honeypot).
-- **Cleaning**: values are trimmed and cut to a maximum length:
+  honeypot) and `ev_t` (the form token). A plain form post (JavaScript off) is also accepted,
+  but it has no token, so it gets a short HTML page asking the visitor to email us.
+- **Same-site check**: if the request has an `Origin` header for another host, it gets a 403.
+- **Form token** (`server/utils/contactGuard.ts`): `/api/contact-token` returns
+  `<timestamp>.<HMAC-SHA256 signature>`. The POST must carry a token with a valid signature that
+  is less than 24 hours old. A token under 3 seconds old means a script filled the form, so the
+  message is dropped with a fake "ok". The signing key is `NUXT_CONTACT_FORM_SECRET`, or the
+  webhook auth value if that isn't set.
+- **Cleaning**: control characters are removed (line breaks and tabs stay), and values are
+  trimmed and cut to a maximum length:
 
   | Field | Max length |
   |---|---|
@@ -436,7 +465,22 @@ Visitor fills the form
   | Honeypot | 200 |
 
 - **Validation**: first and last name present, email matches `name@domain.tld`, message present.
-  The reply lists what's missing in plain English.
+  The reply lists what's missing in plain English. Then:
+  - names may not contain a web address or `<` `>`
+  - phone, if given, must be 6 to 30 digits, spaces and `+ ( ) - .`
+  - the message may contain at most 3 links
+- **Duplicates**: the same email and message again within 10 minutes (a double click or a
+  resend) gets "ok" but is not posted to n8n again.
+- **Rate limit**: at most 3 messages per IP (`cf-connecting-ip`) in 10 minutes. The 4th gets a
+  429 and "please wait a few minutes, or email us". Only messages that pass the checks count.
+  - The duplicate check and the rate limit are kept in memory, per Cloudflare isolate, so they
+    are best effort: they stop one client hammering the form, but each data centre and each
+    restart starts afresh. A Cloudflare rate-limiting rule on the custom domain is the hard limit.
+- **Delivery**: up to 3 tries, 8 seconds each, waiting 0.6s and then 1.8s between them. A
+  4xx answer other than 408 or 429 isn't retried, because it won't get better.
+- **Fallback**: if every try fails and `NUXT_CONTACT_FALLBACK_SLACK_URL` is set, the lead is
+  posted straight to that Slack incoming webhook (marked "n8n did not answer"), and the visitor
+  sees success. Visitor text is escaped (`& < >`), so a message can't ping `@channel`.
 - **Payload sent to n8n**:
 
   ```json
@@ -447,12 +491,13 @@ Visitor fills the form
   }
   ```
 
-- **Auth**: if `NUXT_CONTACT_WEBHOOK_AUTH_HEADER` and `NUXT_CONTACT_WEBHOOK_AUTH_VALUE` are set,
-  that header is added to the request. This pairs with the "Header Auth" credential on the n8n
-  Webhook node, which is switched on, so both must be set or n8n refuses the message.
+- **Auth**: `NUXT_CONTACT_WEBHOOK_AUTH_HEADER` and `NUXT_CONTACT_WEBHOOK_AUTH_VALUE` are
+  required. The header is sent with every request and pairs with the "Header Auth" credential on
+  the n8n Webhook node, so n8n refuses anything that doesn't come through this route. If either is
+  missing, the route logs an error and the visitor sees the failed popup.
 - **Reply**: always `{ ok, message? }`, so the page can show the right popup.
-- **Logging**: failures go to the server log (`console.error`) with the status code. The visitor's
-  details are not logged.
+- **Logging**: failures and spam drops go to the server log (`console.error` / `console.warn`)
+  with the reason and status code. The visitor's details are not logged.
 
 ### Configuration (never in the repo)
 
@@ -461,12 +506,18 @@ Visitor fills the form
 | `NUXT_CONTACT_WEBHOOK_URL` | the n8n Webhook node's **Production** URL |
 | `NUXT_CONTACT_WEBHOOK_AUTH_HEADER` | header name for n8n Header Auth: `X-Webhook-Secret` |
 | `NUXT_CONTACT_WEBHOOK_AUTH_VALUE` | header value (the secret) |
+| `NUXT_CONTACT_FORM_SECRET` | optional: a long random string that signs the form token. Without it the webhook auth value is used |
+| `NUXT_CONTACT_FALLBACK_SLACK_URL` | optional: a Slack incoming webhook for leads when n8n doesn't answer |
 
 - **Locally**: copy `.env.example` to `.env` and fill it in. `.env` is git-ignored.
 - **Cloudflare Pages**: add these as **encrypted** environment variables in the project's
   settings.
 - `nuxt.config.ts` declares them under `runtimeConfig` (`contactWebhookUrl`, …). Nuxt fills them
   from the matching `NUXT_…` variables at runtime.
+- **Testing locally without reaching n8n**: put test values in a git-ignored file such as
+  `.env.localtest`, with the webhook pointing at a local fake server, and run
+  `npx nuxt dev --dotenv .env.localtest`. Don't test against the real `.env`: every message
+  you send lands in the Slack channel.
 
 ### n8n side
 
