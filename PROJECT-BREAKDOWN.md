@@ -521,14 +521,24 @@ Visitor fills the form
 
 ### n8n side
 
-- The workflow starts with a **Webhook** node (POST).
-- The node uses **Header Auth** (credential "EV-Webhook-Secret", header `X-Webhook-Secret`). A
-  request without the right header gets a 403, which shows the visitor the failed popup.
+- Workflow: "Effer-Ventures Contact Form". Webhook -> **Valid lead?** -> **Edit Fields** ->
+  **Send a message** (Slack, `#effer-ventures-contact-form`) -> **Respond OK**. The false branch
+  of Valid lead? goes to **Respond invalid**.
+- The **Webhook** node (POST) uses **Header Auth** (credential "EV-Webhook-Secret", header
+  `X-Webhook-Secret`). A request without the right header gets a 403, so only this site's server
+  route can post to it.
+- The Webhook replies through the **Respond to Webhook** nodes (`responseMode: responseNode`):
+  - **Respond OK** (200 `{ "ok": true }`) only runs after the Slack message is posted. If Slack
+    fails, the run errors, n8n answers 500, and the site retries and then shows the visitor the
+    failed popup (or uses the Slack fallback). The workflow's error workflow ("Error Catch") also
+    fires.
+  - **Valid lead?** checks first name, last name and message are present and the email matches
+    `name@domain.tld`. Anything else gets **Respond invalid** (400). The site checks more
+    strictly first, so this only catches requests that skipped the site.
+- **Edit Fields** escapes `& < >` in every field, so visitor text can't ping `@channel` or add
+  Slack links.
 - Use the node's **Production URL**. The Test URL only works while the editor is listening.
-- The workflow must be **active**.
-- The webhook should answer with a 2xx status. Any non-2xx or a timeout shows the visitor the
-  failed popup.
-- What happens to each message (email, CRM, Slack, …) lives entirely in n8n.
+- The workflow must be **active** (published). Earlier versions are in its version history.
 
 ### Build and deploy
 
