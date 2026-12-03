@@ -66,8 +66,27 @@ change. This keeps Vue re-renders out of scroll handlers, so scrolling stays smo
 ### Page-wide layout rules
 
 - `.wrap`: the content container. Max 1600px wide with 24px side gutters; between 1280 and 1920 wide the maximum scales with the screen (`--wrap`), so side space grows steadily instead of only appearing above 1648. `--gutter` is the same side space for sections that bleed to one edge.
-- `.sec-full`: makes a section at least one screen tall below the header:
-  `min-height: calc(100svh - 88px)`. Switched off on phones so sections fit their content.
+- **Big screens are drawn smaller** (`html { zoom }` in `site.css`), because on a 1920 x 1080
+  screen the site looked best at 100% and too big at 125%:
+  - 1500 to 1799px wide (e.g. 1920 x 1080 at 125%, which shows about 1536 x 745): 80%, so 125%
+    looks the way 100% used to.
+  - 1800px and wider (e.g. 1920 x 1080 at 100%): 90%, a lighter step so 100% isn't too zoomed out.
+  - Below 1500px nothing changes.
+  - `zoom` also shrinks anything sized in `vw`, `vh` or `svh`, so those would shrink twice. Use
+    `calc(N * var(--vw))`, `var(--vh)` and `var(--svh)` instead (in `site.css` and in inline
+    styles): they are the real unit on smaller screens and 1 / zoom of it on big ones.
+  - Media queries see the real screen, so every rule that checks the screen height has a copy
+    for each band with the limit times the zoom (760px becomes 608px at 80% and 684px at 90%).
+  - On-screen positions (`getBoundingClientRect`) come back scaled, but page sizes and scroll
+    offsets inside elements don't. `pageZoom()` reads the current zoom, and the in-page links,
+    team dots and Join us clouds use it to convert between the two.
+  - Tested in Chrome (and so Edge). Safari has supported `zoom` for years and Firefox since
+    version 126, but check both on a big screen after changing it.
+- Section heights: only the opening screen (`.sec-full`, `#top`) fills the screen,
+  `min-height: calc(100svh - 88px)` (off on phones). The sections below are as tall as their
+  content, so photos never get squashed to fit a short screen. Join us (`.ev-join`) is at least
+  0.82 × its artwork width (`--lw`) tall from 768px up, so the clouds and mountains keep their
+  places.
 - Breakpoints:
   - `1279px`: group and team go from 4 to 3 across.
   - `1024px`: tablet, 2 across.
@@ -205,9 +224,11 @@ revisited.
   - `photo`: a path, or `null` to show the placeholder icon
   - `pos`: a CSS `object-position` that sets the crop. The square frame trims the bottom of
     the 4:5 photos, so keep the vertical value at `0%` to keep the whole head in view
-  - `zoom` (optional): enlarges the photo from its left edge (`transform-origin: 0% 30%`), which
-    moves the person a little to the right. Charlotte has `zoom: 1.1` because she is the only
-    one centred in her photo; it moves her about 5% of the photo's width to the right
+  - `shrink` (optional): draws the whole 4:5 photo smaller (`scale`), pinned to the frame's right
+    edge (`transform-origin: 100% 20%`), for a cut-out framed tighter than the rest. Alex has
+    `shrink: 0.77`: his hair touches the top of his photo, so without it his head is about a
+    third bigger than everyone else's and his name box sits on his chin. It only works for
+    someone whose body doesn't touch the photo's left edge, or a gap would show there
   - `noPhoto`
   - `link`
 
@@ -215,7 +236,7 @@ revisited.
 - **Photos**:
   - Black-and-white cut-outs: transparent PNG, 800 x 1000, in `public/images/team/`. All 14 are
     from the graphic designer (November 2026; Marcus's December 2026) and are used as
-    delivered, each with `pos: '50% 0%'` (Charlotte also has `zoom: 1.1`, see above).
+    delivered, each with `pos: '50% 0%'` (Alex also has `shrink: 0.77`, see above).
   - They sit on the pink-to-purple gradient in a square frame (`object-fit: cover`), which
     keeps the cards short. On tablets (768 to 1024px wide) under 760px tall the frame is 4:3.
   - The background was removed with `rembg`, a local Python background-removal tool:
@@ -229,15 +250,11 @@ revisited.
 - **Track**: `.tm-track` is a horizontal scroller with CSS scroll-snap (`x mandatory`).
   - Cards are 4 across on wide screens, 3 below 1280px, 2 on tablet and 80% wide on phones.
   - The slider never shows more than 4 cards across.
-  - Short laptop screens (wider than 1024px, under 800px tall, e.g. a 1920 x 1080 laptop at
-    125% zoom, which shows about 1536 x 745) get 4 cards across (also from 1025 to 1279px,
-    where it's normally 3), 14px Likes and Does text, a 20px name and less space above the
-    heading, so the whole cards fit. The photo's screen-height cap is off there, so the photos
-    stay square.
-  - Under 680px tall (e.g. Alex's laptop, 1280 x 587) the space above and below the "Our team"
-    heading is smaller still, and the photo is capped at the screen height minus 372px (255 x
-    215 on Alex's screen), so the heading and the whole cards, down to the LinkedIn links, fit
-    below the menu bar.
+  - Short laptop screens (wider than 1024px, under 800px tall, e.g. 1366 x 768 or Alex's
+    1280 x 587) get 4 cards across (also from 1025 to 1279px, where it's normally 3), 14px
+    Likes and Does text, a 20px name and less space above the heading. The photo's
+    screen-height cap is off there, so the photos stay square; on very short screens like
+    Alex's the section is taller than the screen and the arrows sit just below the fold.
   - The cards run the full container width. The arrows sit with the dots underneath
     (`.tm-controls`).
 - **Movement**: `teamGlide(left, duration)` animates `scrollLeft` with an ease-in-out curve.

@@ -24,9 +24,9 @@
 
 <section id="top" class="hero sec-full" style="background: #E5EBF1; overflow: hidden;">
 <div class="hero-txt" style="display: flex; flex-direction: column; gap: 20px; padding-block: 64px; padding-right: 24px;">
-<h1 class="gtxt hero-h" style="font-size: clamp(56px, 5.2vw, 96px); font-weight: 900; line-height: 1.02; letter-spacing: -2.5px; max-width: 640px;">We build great businesses</h1>
+<h1 class="gtxt hero-h" style="font-size: clamp(56px, calc(5.2 * var(--vw)), 96px); font-weight: 900; line-height: 1.02; letter-spacing: -2.5px; max-width: 640px;">We build great businesses</h1>
 </div>
-<svg class="hero-art" viewBox="0 0 1828 1200" preserveAspectRatio="xMaxYMid meet" aria-hidden="true" style="width: 100%; height: max(400px, calc(100svh - 88px)); display: block; overflow: visible;">
+<svg class="hero-art" viewBox="0 0 1828 1200" preserveAspectRatio="xMaxYMid meet" aria-hidden="true" style="width: 100%; height: max(400px, calc(calc(100 * var(--svh)) - 88px)); display: block; overflow: visible;">
 <defs>
 <linearGradient id="ev-w1" gradientUnits="userSpaceOnUse" x1="280" y1="0" x2="1828" y2="0"><stop offset="0" stop-color="#46B0CA"></stop><stop offset="0.45" stop-color="#2B86AA"></stop><stop offset="1" stop-color="#1C5E86"></stop></linearGradient>
 <linearGradient id="ev-w2" gradientUnits="userSpaceOnUse" x1="540" y1="0" x2="1828" y2="0"><stop offset="0" stop-color="#2E86AE"></stop><stop offset="1" stop-color="#1A4F72"></stop></linearGradient>
@@ -202,20 +202,20 @@
 </div>
 <div style="display: flex; flex-direction: column; gap: 24px;">
 <span class="cards-label" style="font-size: 14px; font-weight: 900; letter-spacing: 3px; text-transform: uppercase; color: #58595B; margin-bottom: -8px;">About us</span>
-<h2 style="font-size: clamp(34px, 3.2vw, 52px); font-weight: 900; line-height: 1.05; letter-spacing: -1.5px; color: #00123D; text-wrap: balance;">We don't write cheques and walk away</h2>
-<p style="font-size: clamp(19px, 1.6vw, 26px); font-weight: 300; line-height: 1.55; color: #58595B;">We give every management team the infrastructure to scale and often, we provide it ourselves: finance, marketing, HR, recruitment and systems, all can be handled centrally across the group, so management can spend their time growing the business.</p>
+<h2 style="font-size: clamp(34px, calc(3.2 * var(--vw)), 52px); font-weight: 900; line-height: 1.05; letter-spacing: -1.5px; color: #00123D; text-wrap: balance;">We don't write cheques and walk away</h2>
+<p style="font-size: clamp(19px, calc(1.6 * var(--vw)), 26px); font-weight: 300; line-height: 1.55; color: #58595B;">We give every management team the infrastructure to scale and often, we provide it ourselves: finance, marketing, HR, recruitment and systems, all can be handled centrally across the group, so management can spend their time growing the business.</p>
 </div>
 </div>
 </section>
 
-<section id="portfolio" class="sec sec-full" style="background: #E5EBF1; padding-top: clamp(72px, 12vh, 150px); padding-bottom: clamp(32px, 7vh, 112px); display: flex; flex-direction: column; justify-content: center; overflow: hidden; position: relative;">
+<section id="portfolio" class="sec" style="background: #E5EBF1; padding-top: clamp(72px, calc(12 * var(--vh)), 150px); padding-bottom: clamp(32px, calc(7 * var(--vh)), 112px); display: flex; flex-direction: column; justify-content: center; overflow: hidden; position: relative;">
 <div ref="girlBox" class="ev-girl" style="position: absolute; top: 0; right: max(8px, calc((100% - 1600px) / 2 - 150px)); z-index: 0; transform-origin: 70% 0%; will-change: transform; pointer-events: none;">
 <img class="ev-girl-bob" src="/images/balloon-girl.png" alt="" style="height: 460px; width: auto; display: block;">
 </div>
 <div class="wrap ev-port-wrap" style="display: flex; flex-direction: column; gap: 28px; position: relative; z-index: 1; width: 100%;">
 <div class="port-top">
 <div style="display: flex; flex-direction: column; gap: 12px; padding-bottom: 12px;">
-<h2 style="font-size: clamp(34px, 3.2vw, 52px); font-weight: 900; line-height: 1.05; letter-spacing: -1.5px; color: #00123D;">Our group</h2>
+<h2 style="font-size: clamp(34px, calc(3.2 * var(--vw)), 52px); font-weight: 900; line-height: 1.05; letter-spacing: -1.5px; color: #00123D;">Our group</h2>
 </div>
 </div>
 <span class="cards-label" style="font-size: 14px; font-weight: 900; letter-spacing: 3px; text-transform: uppercase; color: #58595B;">Current</span>
@@ -283,15 +283,15 @@
 </div>
 </section>
 
-<section id="team" class="sec sec-full" style="background: #FFFFFF; padding-top: clamp(72px, 12vh, 150px); padding-bottom: clamp(32px, 7vh, 112px); display: flex; flex-direction: column; justify-content: center;">
+<section id="team" class="sec" style="background: #FFFFFF; padding-top: clamp(72px, calc(12 * var(--vh)), 150px); padding-bottom: clamp(32px, calc(7 * var(--vh)), 112px); display: flex; flex-direction: column; justify-content: center;">
 <div class="wrap" style="display: flex; flex-direction: column; gap: 32px; width: 100%;">
-<h2 style="font-size: clamp(34px, 3.2vw, 52px); font-weight: 900; line-height: 1.05; letter-spacing: -1.5px; color: #00123D;">Our team</h2>
+<h2 style="font-size: clamp(34px, calc(3.2 * var(--vw)), 52px); font-weight: 900; line-height: 1.05; letter-spacing: -1.5px; color: #00123D;">Our team</h2>
 <div class="tm-row" style="display: flex; align-items: center; gap: 16px;">
 <div ref="teamTrack" class="tm-track" @scroll.passive="onTeamScroll" role="region" aria-label="Team members" tabindex="0" style="flex: 1 1 auto; min-width: 0; display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 2px 14px;">
 <template v-for="m in teamCards" :key="m.key">
 <article class="tm-card" :aria-hidden="m.copy ? 'true' : null" style="scroll-snap-align: start; background: #FFFFFF; border: 1px solid #E6E6EA; border-radius: 12px 0; padding: 20px 20px 28px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 6px 18px rgba(0,18,61,0.06);">
-<div class="tm-photo" style="aspect-ratio: 1 / 1; max-height: max(160px, calc(100svh - 470px)); border-radius: 12px 0; overflow: hidden; background: linear-gradient(to right top, #FF66CC, #EC4BD4, #D232E0, #AC21EF, #7121FF); display: flex; align-items: center; justify-content: center; margin-bottom: 6px;">
-<template v-if="m.photo"><img :src="m.photo" :alt="m.name" style="width: 100%; height: 100%; object-fit: cover; display: block;" :style="{ objectPosition: m.pos, transform: m.zoom ? 'scale(' + m.zoom + ')' : null, transformOrigin: m.zoom ? '0% 30%' : null }"></template>
+<div class="tm-photo" style="aspect-ratio: 1 / 1; max-height: max(160px, calc(calc(100 * var(--svh)) - 470px)); border-radius: 12px 0; overflow: hidden; background: linear-gradient(to right top, #FF66CC, #EC4BD4, #D232E0, #AC21EF, #7121FF); display: flex; align-items: center; justify-content: center; margin-bottom: 6px;">
+<template v-if="m.photo"><img :src="m.photo" :alt="m.name" style="width: 100%; object-fit: cover; display: block;" :style="{ objectPosition: m.pos, height: m.shrink ? 'auto' : '100%', alignSelf: m.shrink ? 'flex-start' : null, transform: m.shrink ? 'scale(' + m.shrink + ')' : null, transformOrigin: m.shrink ? '100% 20%' : null }"></template>
 <template v-if="m.noPhoto"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"></path></svg></template>
 <h3 class="tm-name">{{ m.name }}</h3>
 </div>
@@ -314,9 +314,9 @@
 </div>
 </section>
 
-<section ref="whySec" id="join" class="sec sec-full ev-join" style="--lw: clamp(640px, 48vw, 1000px); background: #FFFFFF; isolation: isolate; padding-top: clamp(32px, 7vh, 112px); padding-bottom: max(clamp(32px, 7vh, 112px), calc(var(--lw) * 0.09)); display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden;">
+<section ref="whySec" id="join" class="sec ev-join" style="--lw: clamp(640px, calc(48 * var(--vw)), 1000px); background: #FFFFFF; isolation: isolate; padding-top: clamp(32px, calc(7 * var(--vh)), 112px); padding-bottom: max(clamp(32px, calc(7 * var(--vh)), 112px), calc(var(--lw) * 0.09)); display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden;">
 <div class="join-sky" aria-hidden="true" style="position: absolute; inset: 0; background: #E5EBF1; z-index: -1; pointer-events: none;"></div>
-<div class="join-rule" aria-hidden="true" style="position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: calc(100% - 2 * clamp(50px, 13vw, 250px)); height: 1px; background: #D9DAE0; z-index: 3;"></div>
+<div class="join-rule" aria-hidden="true" style="position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: calc(100% - 2 * clamp(50px, calc(13 * var(--vw)), 250px)); height: 1px; background: #D9DAE0; z-index: 3;"></div>
 <div class="join-fade" aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--lw) * 0.06); background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, #FFFFFF 100%); z-index: 0; pointer-events: none;"></div>
 <img class="join-bank" src="/images/join-cloud-bank.webp" alt="" style="position: absolute; right: -100px; bottom: 0; width: var(--lw); height: auto; display: block; z-index: 0; transform: scaleX(-1);">
 <img class="join-land" src="/images/join-landscape.webp" alt="" style="position: absolute; right: -60px; bottom: 0; width: var(--lw); height: auto; display: block; z-index: 1; transform: scaleX(-1);">
@@ -326,17 +326,17 @@
 <div data-ev-out="1" class="join-cloud" style="position: absolute; left: 58%; top: 185px; z-index: 1; will-change: transform, opacity;"><img class="join-float" src="/images/join-cloud-left.webp" alt="" style="width: 150px; height: auto; display: block; animation-duration: 20s; animation-delay: -6s;"></div>
 <div data-ev-out="1.25" class="join-cloud" style="position: absolute; right: max(8px, calc(50% - 700px)); top: 295px; z-index: 1; will-change: transform, opacity;"><img class="join-float" src="/images/join-cloud-right.webp" alt="" style="width: 150px; height: auto; display: block; animation-duration: 23s; animation-delay: -12s;"></div>
 <div class="wrap" style="display: flex; flex-direction: column; gap: 32px; width: 100%; position: relative; z-index: 3;">
-<h2 style="font-size: clamp(34px, 3.2vw, 52px); font-weight: 900; line-height: 1.05; letter-spacing: -1.5px; color: #00123D;">Join us</h2>
-<p style="font-size: clamp(19px, 1.6vw, 26px); font-weight: 300; line-height: 1.55; color: #58595B; max-width: 44ch;">We always have roles in Cape Town and London, either with us or within one of our operating companies. If you are high agency and high ambition, you're likely to be successful with us. Please get in touch.</p>
+<h2 style="font-size: clamp(34px, calc(3.2 * var(--vw)), 52px); font-weight: 900; line-height: 1.05; letter-spacing: -1.5px; color: #00123D;">Join us</h2>
+<p style="font-size: clamp(19px, calc(1.6 * var(--vw)), 26px); font-weight: 300; line-height: 1.55; color: #58595B; max-width: 44ch;">We always have roles in Cape Town and London, either with us or within one of our operating companies. If you are high agency and high ambition, you're likely to be successful with us. Please get in touch.</p>
 <a class="btn" href="#contact" style="align-self: flex-start;">Get in touch</a>
 </div>
 </section>
 
-<section id="contact" class="sec sec-full" style="background: #FFFFFF; padding-block: clamp(32px, 7vh, 112px); display: flex; flex-direction: column; justify-content: center; overflow: hidden;">
+<section id="contact" class="sec" style="background: #FFFFFF; padding-block: clamp(32px, calc(7 * var(--vh)), 112px); display: flex; flex-direction: column; justify-content: center; overflow: hidden;">
 <div class="contact" style="max-width: calc(var(--wrap) + 48px); width: 100%; margin: 0 auto; padding-right: min(48px, var(--gutter)); align-items: center;">
-<img class="contact-head" src="/images/head.png" alt="" style="width: 100%; height: clamp(380px, calc(100svh - 280px), 620px); object-fit: contain; object-position: right center; display: block;">
+<img class="contact-head" src="/images/head.png" alt="" style="width: 100%; height: clamp(380px, calc(calc(100 * var(--svh)) - 280px), 620px); object-fit: contain; object-position: right center; display: block;">
 <div style="display: flex; flex-direction: column; gap: 28px; padding-left: 24px;">
-<h2 style="font-size: clamp(34px, 3.2vw, 52px); font-weight: 900; line-height: 1.05; letter-spacing: -1.5px; color: #00123D;">Contact</h2>
+<h2 style="font-size: clamp(34px, calc(3.2 * var(--vw)), 52px); font-weight: 900; line-height: 1.05; letter-spacing: -1.5px; color: #00123D;">Contact</h2>
 <div style="display: flex; flex-direction: column; gap: 6px;">
 <span style="font-size: 17px; font-weight: 800; letter-spacing: -0.5px; color: #FF66CC;">London HQ</span>
 <p style="font-size: 16px;">10 Lower Thames Street<br>London<br>EC3R 6AF</p>
@@ -347,7 +347,7 @@
 </div>
 </div>
 <form action="/api/contact" method="post" @submit.prevent="submitContact" @focusin.once="prepContact" style="display: flex; flex-direction: column; gap: 20px;">
-<p style="font-size: clamp(19px, 1.45vw, 23px); line-height: 1.7; color: #58595B;">Get in touch with us at <a class="chip chip-mail" href="mailto:enquiries@effer-ventures.com">enquiries@effer-ventures.com</a>, or fill in the form below.</p>
+<p style="font-size: clamp(19px, calc(1.45 * var(--vw)), 23px); line-height: 1.7; color: #58595B;">Get in touch with us at <a class="chip chip-mail" href="mailto:enquiries@effer-ventures.com">enquiries@effer-ventures.com</a>, or fill in the form below.</p>
 <label class="hp" aria-hidden="true">Leave this empty<input type="text" name="ev_hp" tabindex="-1" autocomplete="off"></label>
 <div class="fields">
 <label class="field"><span style="font-size: 15px; color: #00123D; font-weight: 400;">First name<span aria-hidden="true" style="color: #FF66CC;"> *</span></span><input type="text" required name="first_name" autocomplete="given-name" maxlength="100"></label>
@@ -418,18 +418,19 @@ export default {
     team() {
       const team = [
       // likes and does: the team's own text, signed off by Codi (Notion: "update the team's Likes and Does"), used word for word
-      { name: 'Alex Fenton', likes: "Going to his kids' school concerts", does: 'Cheers on every management team', photo: '/images/team/alex.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/' },
-      { name: 'Charlotte', likes: 'Long walks that end next to an open fire', does: 'Drives strategy and helps build our infrastructure', photo: '/images/team/charlotte.png', pos: '50% 0%', zoom: 1.1, noPhoto: false, link: 'https://www.linkedin.com/in/charlottejames97/' },
-      { name: 'Mbali', likes: 'Travelling, with a good book in the bag', does: 'Picks up whatever needs doing, our true all-rounder', photo: '/images/team/mbali.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/mbali-sibisi-0435461b5/' },
+      // shrink: Alex's cut-out is framed much tighter than the others (his hair touches the top), so it is drawn at 77%, pinned to the right edge, to give him the same head size and space above
+      { name: 'Alex Fenton', likes: 'Watching his kids perform at their school concerts', does: 'Cheers on each and every management team', photo: '/images/team/alex.png', pos: '50% 0%', shrink: 0.77, noPhoto: false, link: 'https://www.linkedin.com/' },
+      { name: 'Charlotte', likes: 'Long walks and cosy evenings by the fire', does: 'Drives strategy and helps build our infrastructure', photo: '/images/team/charlotte.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/charlottejames97/' },
+      { name: 'Mbali', likes: 'Travelling somewhere new, with a good book in the bag', does: 'Picks up whatever needs doing, our true all-rounder', photo: '/images/team/mbali.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/mbali-sibisi-0435461b5/' },
       { name: 'Juliet', likes: 'A morning hike followed by coffee with family', does: 'Speaks for our customers in every part of the business', photo: '/images/team/juliet.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/julietmey/' },
       { name: 'Tayla-Jade', likes: 'Family lunches with a view of the mountains or the sea', does: 'Keeps everyone in check and everything on track', photo: '/images/team/tayla-jade.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/tayla-jade-teixeira-548177176/' },
       { name: 'Lindyn', likes: 'A game of football, then a meal with the family', does: 'Makes sure our teams are happy and looked after', photo: '/images/team/lindyn.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/lindyn-ross-7aaba4252/' },
       { name: 'Lauren', likes: 'Good food and a day out on a wine farm', does: 'Makes sure every plan we make reaches the market', photo: '/images/team/lauren.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/lauren-gracie-989664165/' },
-      { name: 'Michael', likes: 'Painting figurines after walking the dog', does: 'Makes sure you can find us online, wherever you look', photo: '/images/team/michael.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/michael-dawson-51439a70/' },
+      { name: 'Michael', likes: 'Walking the dog, then painting figurines all evening', does: 'Makes sure you can find us online, wherever you look', photo: '/images/team/michael.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/michael-dawson-51439a70/' },
       { name: 'FC', likes: 'A tidy Excel sheet and a day on a wine farm', does: 'Guards the piggy bank and keeps the finances in order', photo: '/images/team/fc.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/fc-schlebusch-b66156151/' },
       { name: 'Suvaal', likes: 'Never missing a big match or a new trainer drop', does: "Makes sure there's enough money to keep the lights on", photo: '/images/team/suvaal.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/suvaal-ramdutt-42289b27a/' },
       { name: 'Austin', likes: 'Tennis and a good post-apocalyptic film after', does: 'Keeps our outbound infrastructure working and healthy', photo: '/images/team/austin.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/austin-fernandez-992338284/' },
-      { name: 'Nicayla', likes: 'Beach days with the dog and a matcha', does: 'Makes our businesses interesting to follow online', photo: '/images/team/nicayla.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/nicayla-de-villiers-588618228/' },
+      { name: 'Nicayla', likes: 'Beach days with the dog and a matcha in hand', does: 'Makes our businesses interesting to follow online', photo: '/images/team/nicayla.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/nicayla-de-villiers-588618228/' },
       { name: 'Marcus', likes: 'Skating all afternoon and gaming into the evening', does: "Turns people's ideas into visuals worth looking at", photo: '/images/team/marcus.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/' },
       { name: 'Chulu', likes: 'A good book with music playing in the background', does: 'Keeps our sales teams focused and on track', photo: '/images/team/chulu.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/chulumanconxibi/' }
       ];
@@ -485,14 +486,16 @@ export default {
     const hdr = document.querySelector('.ev header');
     // land on the section's content (24px of its top padding stays) just under the bar's final height:
     // heading down the page the bar slims to 66px, heading up it opens to its full 88px (phones keep 66px)
-    const full = window.innerWidth <= 767 ? 66 : 88;
+    // on big screens the site is drawn at 80% (see pageZoom): v turns on-screen distances into scroll units, u does the same for page sizes
+    const z = this.pageZoom(), v = box === root ? 1 : 1 / z, u = z * v;
+    const full = (window.innerWidth <= 767 ? 66 : 88) * u, slim = 66 * u;
     const spot = () => {
     const base = box === root ? 0 : box.getBoundingClientRect().top;
-    const pad = el.id === 'top' ? 0 : Math.max(0, parseFloat(getComputedStyle(el).paddingTop) - 24);
-    return el.getBoundingClientRect().top - base + box.scrollTop + pad;
+    const pad = el.id === 'top' ? 0 : Math.max(0, parseFloat(getComputedStyle(el).paddingTop) - 24) * u;
+    return (el.getBoundingClientRect().top - base) * v + box.scrollTop + pad;
     };
-    const down = spot() - 66 > box.scrollTop;
-    const aim = () => { const to = spot(); return Math.max(0, Math.round(to - (!hdr ? 0 : down && to - 66 >= 120 ? 66 : full))); };
+    const down = spot() - slim > box.scrollTop;
+    const aim = () => { const to = spot(); return Math.max(0, Math.round(to - (!hdr ? 0 : down && to - slim >= 120 ? slim : full))); };
     box.scrollTo({ top: aim(), behavior: calm ? 'auto' : 'smooth' });
     // the page may still be loading: check the aim once the glide has really stopped, unless the visitor took over
     let mine = true;
@@ -645,7 +648,7 @@ export default {
     const clamp = (k) => Math.min(1, Math.max(0, k));
     const ease = (k) => k * k * (3 - 2 * k);
     const inP = ease(clamp((vh - r.top) / vh));                   // drift in over a full screen of scrolling
-    const dist = Math.max(window.innerWidth * 0.16, 220);
+    const dist = Math.max(window.innerWidth / this.pageZoom() * 0.16, 220);
     els.forEach((el) => {
     const f = +el.getAttribute('data-ev-out');                   // bigger number = travels further, so the clouds separate
     const x = (1 - inP) * dist * f;
@@ -676,15 +679,21 @@ export default {
     });
     cards.forEach((card) => this.roCards.observe(card.querySelector('.d-info')));
     },
+    // big screens draw the site at 80% or 90% (html zoom in site.css): on-screen positions come back scaled, page sizes and scroll offsets inside the page don't
+    pageZoom() {
+    const h = document.documentElement;
+    return (h.offsetWidth && h.getBoundingClientRect().width / h.offsetWidth) || 1;
+    },
     measureTeam() {
     const t = this.teamTrack;
     if (!t) return;
     const c = t.querySelectorAll('.tm-card');
     if (c.length < 2) return;
     const n = this.team.length;
+    const z = this.pageZoom();                                   // on-screen positions are scaled on big screens; scrollLeft isn't
     const first = c[0].getBoundingClientRect().left;
-    this.tmStep = c[1].getBoundingClientRect().left - first;
-    this.tmBase = first - t.getBoundingClientRect().left + t.scrollLeft;
+    this.tmStep = (c[1].getBoundingClientRect().left - first) / z;
+    this.tmBase = (first - t.getBoundingClientRect().left) / z + t.scrollLeft;
     this.tmW = this.tmStep * n;
     const idx = ((Math.round((t.scrollLeft - this.tmBase) / this.tmStep) % n) + n) % n;
     if (this.tmIdx !== idx) this.tmIdx = idx;
@@ -863,12 +872,13 @@ export default {
     const settle = () => {
     const vh = box === root ? window.innerHeight : box.clientHeight;
     if (box.scrollTop + vh >= box.scrollHeight - 4) return;            // at the very bottom (footer showing)
-    const off = hdr ? hdr.offsetHeight : 0;
+    const z = this.pageZoom(), v = box === root ? 1 : 1 / z, u = z * v;  // see onAnchor
+    const off = hdr ? hdr.offsetHeight * u : 0;
     const base = box === root ? 0 : box.getBoundingClientRect().top;
     let best = null;
     secs.forEach((s) => {
-    const d = s.getBoundingClientRect().top - base - off;
-    if (d < 0 && s.offsetHeight > vh - off + 40) return;                // inside a section taller than the screen
+    const d = (s.getBoundingClientRect().top - base) * v - off;
+    if (d < 0 && s.offsetHeight * u > vh - off + 40) return;            // inside a section taller than the screen
     if (best === null || Math.abs(d) < Math.abs(best)) best = d;
     });
     if (best === null || Math.abs(best) < 2 || Math.abs(best) > vh * 0.3) return;
