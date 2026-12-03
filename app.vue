@@ -419,7 +419,7 @@ export default {
       const team = [
       // likes and does are placeholders written from each person's job title, to be swapped for their own answers
       { name: 'Alex Fenton', likes: 'Starting businesses and a rousing team talk', does: 'Cheers on all our management teams', photo: '/images/team/alex.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/' },
-      { name: 'Charlotte', likes: 'Open fires and long drives in the countryside', does: 'Drives strategy and builds infrastructure', photo: '/images/team/charlotte.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/charlottejames97/' },
+      { name: 'Charlotte', likes: 'Open fires and long drives in the countryside', does: 'Drives strategy and builds infrastructure', photo: '/images/team/charlotte.png', pos: '0% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/charlottejames97/' },
       { name: 'Mbali', likes: 'Exercise and travelling', does: 'Whatever needs doing. Our all-rounder', photo: '/images/team/mbali.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/mbali-sibisi-0435461b5/' },
       { name: 'Juliet', likes: 'Family time and hiking', does: 'Champions our customers everywhere', photo: '/images/team/juliet.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/julietmey/' },
       { name: 'Tayla-Jade', likes: 'Mountains and family lunches', does: 'Keeps everyone in check', photo: '/images/team/tayla-jade.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/tayla-jade-teixeira-548177176/' },

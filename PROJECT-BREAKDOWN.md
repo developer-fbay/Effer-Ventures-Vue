@@ -212,7 +212,8 @@ revisited.
 - **Photos**:
   - Black-and-white cut-outs: transparent PNG, 800 x 1000, in `public/images/team/`. All 13 are
     from the graphic designer (November 2026) and are used as delivered, each with
-    `pos: '50% 0%'`.
+    `pos: '50% 0%'`, except Charlotte's `'0% 0%'`. She is the only one centred in her photo, so
+    this moves her as far right as the 5:7 frame allows, in line with the others.
   - They sit on the pink-to-purple gradient in a 5:7 frame (`object-fit: cover`), which trims
     the sides of the 4:5 photos a little. On screens under 760px tall the frame is 6:7 (6:5 from
     768 to 1024px wide), so no one's head is cut off.
