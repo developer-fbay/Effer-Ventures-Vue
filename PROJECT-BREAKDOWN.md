@@ -201,7 +201,7 @@ revisited.
     by Codi (the Notion task "update the team's Likes and Does"); use it word for word. Each
     takes 1 or 2 lines on desktop and tablet, and up to 3 on phones and short laptop screens.
     A hyphen inside a word gets an invisible word joiner after it (`keep` in `team`), so
-    "box-fresh" and "post-apocalyptic" never split across lines
+    "post-apocalyptic" and "all-rounder" never split across lines
   - `photo`: a path, or `null` to show the placeholder icon
   - `pos`: a CSS `object-position` that sets the crop. The square frame trims the bottom of
     the 4:5 photos, so keep the vertical value at `0%` to keep the whole head in view
@@ -228,14 +228,16 @@ revisited.
     black-and-white finish.
 - **Track**: `.tm-track` is a horizontal scroller with CSS scroll-snap (`x mandatory`).
   - Cards are 4 across on wide screens, 3 below 1280px, 2 on tablet and 80% wide on phones.
+  - The slider never shows more than 4 cards across.
   - Short laptop screens (wider than 1024px, under 800px tall, e.g. a 1920 x 1080 laptop at
-    125% zoom, which shows about 1536 x 745) get one more card across (5, or 4 below 1280px)
-    with 14px Likes and Does text and a 20px name, so the photos stay square and the slider
-    keeps the same proportions as at 100%. The photo's screen-height cap is off there, so the
-    photos never squash.
-  - Under 680px tall (e.g. Alex's laptop, 1280 x 587) the space above the "Our team" heading
-    and between it and the cards is smaller, so the heading and the whole cards, down to the
-    LinkedIn links, fit below the menu bar.
+    125% zoom, which shows about 1536 x 745) get 4 cards across (also from 1025 to 1279px,
+    where it's normally 3), 14px Likes and Does text, a 20px name and less space above the
+    heading, so the whole cards fit. The photo's screen-height cap is off there, so the photos
+    stay square.
+  - Under 680px tall (e.g. Alex's laptop, 1280 x 587) the space above and below the "Our team"
+    heading is smaller still, and the photo is capped at the screen height minus 372px (255 x
+    215 on Alex's screen), so the heading and the whole cards, down to the LinkedIn links, fit
+    below the menu bar.
   - The cards run the full container width. The arrows sit with the dots underneath
     (`.tm-controls`).
 - **Movement**: `teamGlide(left, duration)` animates `scrollLeft` with an ease-in-out curve.

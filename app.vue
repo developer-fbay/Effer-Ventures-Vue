@@ -427,13 +427,13 @@ export default {
       { name: 'Lauren', likes: 'Good food and a day out on a wine farm', does: 'Makes sure every plan we make reaches the market', photo: '/images/team/lauren.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/lauren-gracie-989664165/' },
       { name: 'Michael', likes: 'Painting figurines after walking the dog', does: 'Makes sure you can find us online, wherever you look', photo: '/images/team/michael.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/michael-dawson-51439a70/' },
       { name: 'FC', likes: 'A tidy Excel sheet and a day on a wine farm', does: 'Guards the piggy bank and keeps the finances in order', photo: '/images/team/fc.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/fc-schlebusch-b66156151/' },
-      { name: 'Suvaal', likes: 'Horror films and a box-fresh pair of trainers', does: "Makes sure there's enough money to keep the lights on", photo: '/images/team/suvaal.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/suvaal-ramdutt-42289b27a/' },
+      { name: 'Suvaal', likes: 'Never missing a big match or a new trainer drop', does: "Makes sure there's enough money to keep the lights on", photo: '/images/team/suvaal.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/suvaal-ramdutt-42289b27a/' },
       { name: 'Austin', likes: 'Tennis and a good post-apocalyptic film after', does: 'Keeps our outbound infrastructure working and healthy', photo: '/images/team/austin.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/austin-fernandez-992338284/' },
       { name: 'Nicayla', likes: 'Beach days with the dog and a matcha', does: 'Makes our businesses interesting to follow online', photo: '/images/team/nicayla.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/nicayla-de-villiers-588618228/' },
-      { name: 'Marcus', likes: 'Skateboarding and sketching cars', does: "Turns people's ideas into visuals worth looking at", photo: '/images/team/marcus.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/' },
+      { name: 'Marcus', likes: 'Skating all afternoon and gaming into the evening', does: "Turns people's ideas into visuals worth looking at", photo: '/images/team/marcus.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/' },
       { name: 'Chulu', likes: 'A good book with music playing in the background', does: 'Keeps our sales teams focused and on track', photo: '/images/team/chulu.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/chulumanconxibi/' }
       ];
-      // an invisible word joiner after a hyphen inside a word, so 'box-fresh' and 'post-apocalyptic' never split across lines
+      // an invisible word joiner after a hyphen inside a word, so 'post-apocalyptic' and 'all-rounder' never split across lines
       const keep = t => t.replace(/(\w)-(\w)/g, '$1-\u2060$2');
       return team.map(m => ({ ...m, likes: keep(m.likes), does: keep(m.does) }))
     },
