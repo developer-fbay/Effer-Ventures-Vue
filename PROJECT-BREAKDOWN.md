@@ -154,7 +154,7 @@ revisited.
 ### What we do (`#what`)
 
 - Two columns: the plane illustration on the left; on the right an "About us" eyebrow, the
-  one-line heading ("We don't write cheques and walk away.") and the paragraph.
+  one-line heading ("We don't write cheques and walk away") and the paragraph.
 - The illustration is `.pl-stage`: the scene image, a soft white panel that hides it until the
   plane has passed (`.pl-wipe`) and the plane image (`plane-shadow.webp`, which is `plane.png` with
   its shadow built in). It sits against the left edge and on the bottom of the section (no bottom
@@ -195,16 +195,16 @@ revisited.
 ### Our team (`#team`)
 
 - **Data**: the `team` computed list. Each entry has:
-  - `name`: shown at the bottom-left of the photo, on a frosted see-through box (`.tm-name`
-    in `site.css`)
-  - `likes`, `does`: shown as "Likes:" and "Does:" on the card. They come from the team (the
-    Notion task "update the team's Likes and Does"), shortened and edited so each "Does" line
-    takes 2 lines on screens from 360px to 1920px wide. Alex's is his own. Keep new lines about
-    the same length
+  - `name`: shown at the bottom-left of the photo, in white on a dark blue, slightly see-through
+    box (`.tm-name` in `site.css`)
+  - `likes`, `does`: shown as "Likes:" and "Does:" on the card. The team's own text, signed off
+    by Codi (the Notion task "update the team's Likes and Does"); use it word for word. Each
+    takes 1 or 2 lines on desktop and tablet, and up to 3 on phones and short laptop screens.
+    A hyphen inside a word gets an invisible word joiner after it (`keep` in `team`), so
+    "box-fresh" and "post-apocalyptic" never split across lines
   - `photo`: a path, or `null` to show the placeholder icon
-  - `pos`: a CSS `object-position` that sets the crop. The 4:5 frame matches the photos, so it
-    mostly ignores it; the vertical value matters in the square and 4:3 frames on short
-    screens, so pick one that keeps the whole head in view there
+  - `pos`: a CSS `object-position` that sets the crop. The square frame trims the bottom of
+    the 4:5 photos, so keep the vertical value at `0%` to keep the whole head in view
   - `zoom` (optional): enlarges the photo from its left edge (`transform-origin: 0% 30%`), which
     moves the person a little to the right. Charlotte has `zoom: 1.1` because she is the only
     one centred in her photo; it moves her about 5% of the photo's width to the right
@@ -213,12 +213,11 @@ revisited.
 
   To add or update someone, edit this list only.
 - **Photos**:
-  - Black-and-white cut-outs: transparent PNG, 800 x 1000, in `public/images/team/`. All 13 are
-    from the graphic designer (November 2026) and are used as delivered, each with
-    `pos: '50% 0%'` (Charlotte also has `zoom: 1.1`, see above).
-  - They sit on the pink-to-purple gradient in a 4:5 frame (`object-fit: cover`). On screens
-    under 760px tall the frame is square (4:3 from 768 to 1024px wide), so no one's head is cut
-    off.
+  - Black-and-white cut-outs: transparent PNG, 800 x 1000, in `public/images/team/`. All 14 are
+    from the graphic designer (November 2026; Marcus's December 2026) and are used as
+    delivered, each with `pos: '50% 0%'` (Charlotte also has `zoom: 1.1`, see above).
+  - They sit on the pink-to-purple gradient in a square frame (`object-fit: cover`), which
+    keeps the cards short. On tablets (768 to 1024px wide) under 760px tall the frame is 4:3.
   - The background was removed with `rembg`, a local Python background-removal tool:
     - `isnet-general-use` model for most photos.
     - `u2net_human_seg` model where arms were being cut off.
@@ -229,6 +228,14 @@ revisited.
     black-and-white finish.
 - **Track**: `.tm-track` is a horizontal scroller with CSS scroll-snap (`x mandatory`).
   - Cards are 4 across on wide screens, 3 below 1280px, 2 on tablet and 80% wide on phones.
+  - Short laptop screens (wider than 1024px, under 800px tall, e.g. a 1920 x 1080 laptop at
+    125% zoom, which shows about 1536 x 745) get one more card across (5, or 4 below 1280px)
+    with 14px Likes and Does text and a 20px name, so the photos stay square and the slider
+    keeps the same proportions as at 100%. The photo's screen-height cap is off there, so the
+    photos never squash.
+  - Under 680px tall (e.g. Alex's laptop, 1280 x 587) the space above the "Our team" heading
+    and between it and the cards is smaller, so the heading and the whole cards, down to the
+    LinkedIn links, fit below the menu bar.
   - The cards run the full container width. The arrows sit with the dots underneath
     (`.tm-controls`).
 - **Movement**: `teamGlide(left, duration)` animates `scrollLeft` with an ease-in-out curve.
@@ -239,7 +246,7 @@ revisited.
   - `teamGo(i)` (dots) goes to person `i`, the short way round the loop.
 - **Endless loop**: `teamCards` renders the team three times. The middle run is the real one; the
   outer two are copies (`aria-hidden`, links out of the tab order) added after load, so the page
-  HTML only carries 13 cards.
+  HTML only carries 14 cards.
   - The view always stays in the middle run. `teamWrap(x)` maps any position to the same view
     there, and the runs are identical, so the jump can't be seen.
   - Arrows, dots, mouse drag and momentum wrap on every frame. Native touch swipes and keyboard
@@ -626,7 +633,7 @@ Visitor fills the form
 
 - Split `app.vue` into section components, and move the team and company data into data files.
 - Self-host the Circular font (WOFF2) in place of Figtree.
-- Team: Alex's real LinkedIn link. Marcus has a designer cut-out but no card yet. A centred,
+- Team: Alex's and Marcus's real LinkedIn links (both go to linkedin.com for now). A centred,
   same-size framing of all the photos is saved outside the repo in
   Desktop/Effer-Ventures-team-photos/centred-style if we want it later.
 - Contact: the Cloudflare rate-limiting rule, and Cloudflare Turnstile if spam gets through.
