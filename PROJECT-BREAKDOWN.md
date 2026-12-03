@@ -195,13 +195,15 @@ revisited.
 ### Our team (`#team`)
 
 - **Data**: the `team` computed list. Each entry has:
-  - `name`
-  - `likes`, `does`: shown as "Likes:" and "Does:" on the card. The current ones are
-    placeholders written from each person's job title (FC's come from the feedback); swap in
-    each person's own answers
+  - `name`: shown at the bottom-left of the photo, on a frosted see-through box (`.tm-name`
+    in `site.css`)
+  - `likes`, `does`: shown as "Likes:" and "Does:" on the card. They come from the team (the
+    Notion task "update the team's Likes and Does"), shortened and edited so each "Does" line
+    takes 2 lines on screens from 360px to 1920px wide. Alex's is his own. Keep new lines about
+    the same length
   - `photo`: a path, or `null` to show the placeholder icon
-  - `pos`: a CSS `object-position` that sets the crop. The tall 4:5 frame mostly ignores the
-    second (vertical) value; it matters in the square and 4:3 frames on short screens, so pick
+  - `pos`: a CSS `object-position` that sets the crop. The tall 5:7 frame mostly ignores the
+    second (vertical) value; it matters in the 6:7 and 6:5 frames on short screens, so pick
     one that keeps the whole head in view there
   - `noPhoto`
   - `link`
@@ -211,9 +213,9 @@ revisited.
   - Black-and-white cut-outs: transparent PNG, 800 x 1000, in `public/images/team/`. All 13 are
     from the graphic designer (November 2026) and are used as delivered, each with
     `pos: '50% 0%'`.
-  - They sit on the pink-to-purple gradient in a 4:5 frame (`object-fit: cover`). On screens
-    under 760px tall the frame is square (4:3 from 768 to 1024px wide), so no one's head is cut
-    off.
+  - They sit on the pink-to-purple gradient in a 5:7 frame (`object-fit: cover`), which trims
+    the sides of the 4:5 photos a little. On screens under 760px tall the frame is 6:7 (6:5 from
+    768 to 1024px wide), so no one's head is cut off.
   - The background was removed with `rembg`, a local Python background-removal tool:
     - `isnet-general-use` model for most photos.
     - `u2net_human_seg` model where arms were being cut off.

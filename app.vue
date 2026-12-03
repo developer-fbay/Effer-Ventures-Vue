@@ -290,13 +290,13 @@
 <div ref="teamTrack" class="tm-track" @scroll.passive="onTeamScroll" role="region" aria-label="Team members" tabindex="0" style="flex: 1 1 auto; min-width: 0; display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 2px 14px;">
 <template v-for="m in teamCards" :key="m.key">
 <article class="tm-card" :aria-hidden="m.copy ? 'true' : null" style="scroll-snap-align: start; background: #FFFFFF; border: 1px solid #E6E6EA; border-radius: 12px 0; padding: 20px 20px 28px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 6px 18px rgba(0,18,61,0.06);">
-<div class="tm-photo" style="aspect-ratio: 4 / 5; max-height: max(160px, calc(100svh - 470px)); border-radius: 12px 0; overflow: hidden; background: linear-gradient(to right top, #FF66CC, #EC4BD4, #D232E0, #AC21EF, #7121FF); display: flex; align-items: center; justify-content: center; margin-bottom: 6px;">
+<div class="tm-photo" style="aspect-ratio: 5 / 7; max-height: max(200px, calc(100svh - 427px)); border-radius: 12px 0; overflow: hidden; background: linear-gradient(to right top, #FF66CC, #EC4BD4, #D232E0, #AC21EF, #7121FF); display: flex; align-items: center; justify-content: center; margin-bottom: 6px;">
 <template v-if="m.photo"><img :src="m.photo" :alt="m.name" style="width: 100%; height: 100%; object-fit: cover; display: block;" :style="{ objectPosition: m.pos }"></template>
 <template v-if="m.noPhoto"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"></path></svg></template>
+<h3 class="tm-name">{{ m.name }}</h3>
 </div>
-<h3 style="font-size: 28px; font-weight: 900; letter-spacing: -0.5px; line-height: 1.1; color: #00123D;">{{ m.name }}</h3>
-<p style="font-size: 17px; color: #58595B;"><span style="font-weight: 900; color: #FF66CC;">Likes:</span> {{ m.likes }}</p>
-<p style="font-size: 17px; color: #58595B;"><span style="font-weight: 900; color: #FF66CC;">Does:</span> {{ m.does }}</p>
+<p style="font-size: 17px; color: #58595B; text-wrap: pretty;"><span style="font-weight: 900; color: #FF66CC;">Likes:</span> {{ m.likes }}</p>
+<p style="font-size: 17px; color: #58595B; text-wrap: pretty;"><span style="font-weight: 900; color: #FF66CC;">Does:</span> {{ m.does }}</p>
 <a :href="m.link" :tabindex="m.copy ? -1 : null" style="margin-top: auto; padding-top: 4px; font-size: 13px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: #00123D; text-decoration: none;">LinkedIn →</a>
 </article>
 </template>
@@ -418,19 +418,19 @@ export default {
     team() {
       const team = [
       // likes and does are placeholders written from each person's job title, to be swapped for their own answers
-      { name: 'Alex Fenton', likes: 'Starting businesses and a rousing team talk', does: 'Cheer on every management team in the group', photo: '/images/team/alex.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/' },
-      { name: 'Charlotte', likes: 'A process with no loose ends', does: 'Keep the whole group running smoothly', photo: '/images/team/charlotte.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/charlottejames97/' },
-      { name: 'Mbali', likes: 'A to-do list longer than the founder’s', does: 'Turn the founders’ ideas into things that get done', photo: '/images/team/mbali.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/mbali-sibisi-0435461b5/' },
-      { name: 'Juliet', likes: 'Graphs that only go up and to the right', does: 'Grow the group’s brands', photo: '/images/team/juliet.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/julietmey/' },
-      { name: 'Tayla-Jade', likes: 'Team socials and a warm welcome on day one', does: 'Look after our people and our culture', photo: '/images/team/tayla-jade.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/tayla-jade-teixeira-548177176/' },
-      { name: 'Lindyn', likes: 'Tidy paperwork and remembering everyone’s birthday', does: 'Keep the people side of the business organised', photo: '/images/team/lindyn.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/lindyn-ross-7aaba4252/' },
-      { name: 'Lauren', likes: 'Launch days and a full pipeline', does: 'Take our products to market', photo: '/images/team/lauren.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/lauren-gracie-989664165/' },
-      { name: 'Michael', likes: 'Clicks, conversions and a lower cost per lead', does: 'Run the ads that bring customers in', photo: '/images/team/michael.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/michael-dawson-51439a70/' },
-      { name: 'FC', likes: 'Music and accurate numbers', does: 'Make sure the numbers are accurate', photo: '/images/team/fc.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/fc-schlebusch-b66156151/' },
-      { name: 'Suvaal', likes: 'Accounts that balance first time', does: 'Keep the books in order across the group', photo: '/images/team/suvaal.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/suvaal-ramdutt-42289b27a/' },
-      { name: 'Austin', likes: 'Automating any job that has to be done twice', does: 'Build the systems behind our sales and marketing', photo: '/images/team/austin.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/austin-fernandez-992338284/' },
-      { name: 'Nicayla', likes: 'Trending sounds and the perfect caption', does: 'Make the content for our social channels', photo: '/images/team/nicayla.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/nicayla-de-villiers-588618228/' },
-      { name: 'Chulu', likes: 'Checklists with every box ticked', does: 'Keep day-to-day operations on track', photo: '/images/team/chulu.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/chulumanconxibi/' }
+      { name: 'Alex Fenton', likes: 'Starting businesses and a rousing team talk', does: 'Cheers on all our management teams', photo: '/images/team/alex.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/' },
+      { name: 'Charlotte', likes: 'Open fires and long drives in the countryside', does: 'Drives strategy and builds infrastructure', photo: '/images/team/charlotte.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/charlottejames97/' },
+      { name: 'Mbali', likes: 'Exercise and travelling', does: 'Whatever needs doing. Our all-rounder', photo: '/images/team/mbali.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/mbali-sibisi-0435461b5/' },
+      { name: 'Juliet', likes: 'Family time and hiking', does: 'Champions our customers everywhere', photo: '/images/team/juliet.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/julietmey/' },
+      { name: 'Tayla-Jade', likes: 'Mountains and family lunches', does: 'Keeps everyone in check', photo: '/images/team/tayla-jade.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/tayla-jade-teixeira-548177176/' },
+      { name: 'Lindyn', likes: 'Football and family time', does: 'Keeps our teams happy', photo: '/images/team/lindyn.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/lindyn-ross-7aaba4252/' },
+      { name: 'Lauren', likes: 'Wine farms and good food', does: 'Takes our plans and products to market', photo: '/images/team/lauren.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/lauren-gracie-989664165/' },
+      { name: 'Michael', likes: 'Little plastic figurines', does: 'Gets us found online, wherever you look', photo: '/images/team/michael.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/michael-dawson-51439a70/' },
+      { name: 'FC', likes: 'Excel sheets and wine farms', does: 'Guards the piggy bank and the books', photo: '/images/team/fc.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/fc-schlebusch-b66156151/' },
+      { name: 'Suvaal', likes: 'Sport and horror films', does: 'Keeps the cash flowing and the lights on', photo: '/images/team/suvaal.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/suvaal-ramdutt-42289b27a/' },
+      { name: 'Austin', likes: 'Tennis and post-apocalyptic films', does: 'Builds and tunes our outbound engine', photo: '/images/team/austin.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/austin-fernandez-992338284/' },
+      { name: 'Nicayla', likes: 'Dogs, matcha and the beach', does: 'Makes our brands worth following online', photo: '/images/team/nicayla.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/nicayla-de-villiers-588618228/' },
+      { name: 'Chulu', likes: 'Reading and music', does: 'Keeps our sales teams on track, every day', photo: '/images/team/chulu.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/chulumanconxibi/' }
       ];
       return team
     },
