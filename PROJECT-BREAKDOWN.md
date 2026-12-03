@@ -202,9 +202,12 @@ revisited.
     takes 2 lines on screens from 360px to 1920px wide. Alex's is his own. Keep new lines about
     the same length
   - `photo`: a path, or `null` to show the placeholder icon
-  - `pos`: a CSS `object-position` that sets the crop. The tall 5:7 frame mostly ignores the
-    second (vertical) value; it matters in the 6:7 and 6:5 frames on short screens, so pick
-    one that keeps the whole head in view there
+  - `pos`: a CSS `object-position` that sets the crop. The 4:5 frame matches the photos, so it
+    mostly ignores it; the vertical value matters in the square and 4:3 frames on short
+    screens, so pick one that keeps the whole head in view there
+  - `zoom` (optional): enlarges the photo from its left edge (`transform-origin: 0% 30%`), which
+    moves the person a little to the right. Charlotte has `zoom: 1.1` because she is the only
+    one centred in her photo; it moves her about 5% of the photo's width to the right
   - `noPhoto`
   - `link`
 
@@ -212,11 +215,10 @@ revisited.
 - **Photos**:
   - Black-and-white cut-outs: transparent PNG, 800 x 1000, in `public/images/team/`. All 13 are
     from the graphic designer (November 2026) and are used as delivered, each with
-    `pos: '50% 0%'`, except Charlotte's `'0% 0%'`. She is the only one centred in her photo, so
-    this moves her as far right as the 5:7 frame allows, in line with the others.
-  - They sit on the pink-to-purple gradient in a 5:7 frame (`object-fit: cover`), which trims
-    the sides of the 4:5 photos a little. On screens under 760px tall the frame is 6:7 (6:5 from
-    768 to 1024px wide), so no one's head is cut off.
+    `pos: '50% 0%'` (Charlotte also has `zoom: 1.1`, see above).
+  - They sit on the pink-to-purple gradient in a 4:5 frame (`object-fit: cover`). On screens
+    under 760px tall the frame is square (4:3 from 768 to 1024px wide), so no one's head is cut
+    off.
   - The background was removed with `rembg`, a local Python background-removal tool:
     - `isnet-general-use` model for most photos.
     - `u2net_human_seg` model where arms were being cut off.

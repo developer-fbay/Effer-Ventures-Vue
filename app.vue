@@ -290,8 +290,8 @@
 <div ref="teamTrack" class="tm-track" @scroll.passive="onTeamScroll" role="region" aria-label="Team members" tabindex="0" style="flex: 1 1 auto; min-width: 0; display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 2px 14px;">
 <template v-for="m in teamCards" :key="m.key">
 <article class="tm-card" :aria-hidden="m.copy ? 'true' : null" style="scroll-snap-align: start; background: #FFFFFF; border: 1px solid #E6E6EA; border-radius: 12px 0; padding: 20px 20px 28px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 6px 18px rgba(0,18,61,0.06);">
-<div class="tm-photo" style="aspect-ratio: 5 / 7; max-height: max(200px, calc(100svh - 427px)); border-radius: 12px 0; overflow: hidden; background: linear-gradient(to right top, #FF66CC, #EC4BD4, #D232E0, #AC21EF, #7121FF); display: flex; align-items: center; justify-content: center; margin-bottom: 6px;">
-<template v-if="m.photo"><img :src="m.photo" :alt="m.name" style="width: 100%; height: 100%; object-fit: cover; display: block;" :style="{ objectPosition: m.pos }"></template>
+<div class="tm-photo" style="aspect-ratio: 4 / 5; max-height: max(160px, calc(100svh - 470px)); border-radius: 12px 0; overflow: hidden; background: linear-gradient(to right top, #FF66CC, #EC4BD4, #D232E0, #AC21EF, #7121FF); display: flex; align-items: center; justify-content: center; margin-bottom: 6px;">
+<template v-if="m.photo"><img :src="m.photo" :alt="m.name" style="width: 100%; height: 100%; object-fit: cover; display: block;" :style="{ objectPosition: m.pos, transform: m.zoom ? 'scale(' + m.zoom + ')' : null, transformOrigin: m.zoom ? '0% 30%' : null }"></template>
 <template v-if="m.noPhoto"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"></path></svg></template>
 <h3 class="tm-name">{{ m.name }}</h3>
 </div>
@@ -419,7 +419,7 @@ export default {
       const team = [
       // likes and does are placeholders written from each person's job title, to be swapped for their own answers
       { name: 'Alex Fenton', likes: 'Starting businesses and a rousing team talk', does: 'Cheers on all our management teams', photo: '/images/team/alex.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/' },
-      { name: 'Charlotte', likes: 'Open fires and long drives in the countryside', does: 'Drives strategy and builds infrastructure', photo: '/images/team/charlotte.png', pos: '0% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/charlottejames97/' },
+      { name: 'Charlotte', likes: 'Open fires and long drives in the countryside', does: 'Drives strategy and builds infrastructure', photo: '/images/team/charlotte.png', pos: '50% 0%', zoom: 1.1, noPhoto: false, link: 'https://www.linkedin.com/in/charlottejames97/' },
       { name: 'Mbali', likes: 'Exercise and travelling', does: 'Whatever needs doing. Our all-rounder', photo: '/images/team/mbali.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/mbali-sibisi-0435461b5/' },
       { name: 'Juliet', likes: 'Family time and hiking', does: 'Champions our customers everywhere', photo: '/images/team/juliet.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/julietmey/' },
       { name: 'Tayla-Jade', likes: 'Mountains and family lunches', does: 'Keeps everyone in check', photo: '/images/team/tayla-jade.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/tayla-jade-teixeira-548177176/' },

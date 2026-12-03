@@ -198,8 +198,8 @@ html{scroll-behavior:smooth}
 @keyframes ev-bob{0%{transform:translateY(0) rotate(-1deg)}100%{transform:translateY(-22px) rotate(1deg)}}
 @media (prefers-reduced-motion:reduce){.card,.d-logo,.d-tag,.d-info,.btn,.tm-arrow{transition:none}.wv,.fs,.fs-lead,.ev-girl-bob{animation:none}}
 @media (max-height:760px) and (min-width:768px) and (hover:hover){.card{height:max(220px,calc(var(--info-max,0px) + 88px))}}
-@media (max-height:760px) and (min-width:768px){.tm-photo{aspect-ratio:6 / 7 !important;max-height:none !important}}
-@media (max-height:760px) and (min-width:768px) and (max-width:1024px){.tm-photo{aspect-ratio:6 / 5 !important}}
+@media (max-height:760px) and (min-width:768px){.tm-photo{aspect-ratio:1 / 1 !important;max-height:none !important}}
+@media (max-height:760px) and (min-width:768px) and (max-width:1024px){.tm-photo{aspect-ratio:4 / 3 !important}}
 @media (max-height:760px) and (min-width:768px){#contact form{gap:14px !important}#contact form > p{line-height:1.5 !important}.fields{gap:12px}.field{gap:4px}.field input{padding-block:9px}.field textarea{height:88px}}
 @media (max-height:760px) and (min-width:768px){.d-info{padding:16px 20px 18px}.ev-port-wrap{gap:18px !important}.ev-port-wrap h2{font-size:clamp(32px,2.8vw,44px) !important}.ev-port-wrap .port-top > div{padding-bottom:0 !important}}
 @media (max-width:1024px){.ev-join{padding-bottom:calc(var(--lw) * 0.3) !important}}
