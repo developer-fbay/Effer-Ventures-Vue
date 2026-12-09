@@ -327,11 +327,16 @@ revisited.
 - Pink-to-purple gradient, the white EV logo, white group logos (`.foot-logos`), contact details,
   company registration line.
 - The logos slide in when the footer comes into view. See section 4.
+- Three pink layers along the top edge (`.foot-tilt`), copied from the old site's footer (its
+  Elementor "tilt opacity" divider): one SVG, 48px tall, pink at full, half and quarter strength,
+  sitting over the bottom of the section above. `#contact` and `#privacy` get 40px more bottom
+  padding (88px on phones) so the form and the privacy card clear it.
 - A bottom row (`.foot-bottom`) under a thin white line: "© {year} Effer Ventures" on the left
   and the legal links (`.foot-legal`) on the right, stacked and centred on phones. The year
   comes from `setup()` when the page is built, so it moves on with the first push of a new
   year. The "Privacy policy" link sits there (hidden if the policy is switched off), and the
-  Cookie settings link goes next to it when the cookie banner is added.
+  Cookie settings link goes next to it when the cookie banner is added. The footer links stay
+  white on hover.
 
 ### Privacy policy (`/privacy-policy`)
 

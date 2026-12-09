@@ -398,7 +398,9 @@
 </section>
 </main>
 
-<footer style="background: linear-gradient(50deg, #9855A2 0%, #FF66CC 93%); color: #FFFFFF; padding: 64px 0 28px;">
+<footer style="position: relative; background: linear-gradient(50deg, #9855A2 0%, #FF66CC 93%); color: #FFFFFF; padding: 64px 0 28px;">
+<!-- the three pink layers along the top edge, copied from the old site's footer (its Elementor "tilt opacity" divider, turned the same way) -->
+<svg class="foot-tilt" viewBox="0 0 2600 131.1" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 131.1L2600 131.1 2600 62z"></path><path opacity=".5" d="M0 131.1L2600 131.1 2600 62 0 62z"></path><path opacity=".25" d="M2600 131.1L0 131.1 0 1 2600 62z"></path></svg>
 <div class="wrap foot">
 <div style="display: flex; flex-direction: column; gap: 20px;">
 <img src="/images/logo-white.png" alt="Effer Ventures" style="width: 190px; height: auto;">
