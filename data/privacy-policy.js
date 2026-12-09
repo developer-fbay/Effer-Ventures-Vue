@@ -1,5 +1,6 @@
 // Privacy policy wording from Codi (Notion: "Effer Ventures website: Alex's feedback", effer-ventures-privacy-policy.md),
 // used word for word. Only the layout is added: headings, lists, bold, and links (web addresses and email addresses).
+// One correction: the Cape Town address is 40 Solan Road (the file said 1 Solan Road; confirmed 2026-12-09).
 // "[the date it goes live]" is replaced with PRIVACY_EFFECTIVE_DATE in app.vue when the page is shown.
 export const PRIVACY_HTML = `
 <p><strong>Effective date:</strong> [the date it goes live]</p>
@@ -7,7 +8,7 @@ export const PRIVACY_HTML = `
 <p>Effer Ventures is run by two companies:</p>
 <ul>
 <li><strong>Effer Ventures Limited</strong>, registered in England and Wales (company number 13438317). Registered office: Evolution House, Iceni Court, Delft Way, Norwich, Norfolk, NR6 6BB. London office: 10 Lower Thames Street, London EC3R 6AF.</li>
-<li><strong>Effer Ventures Group Services (Pty) Ltd</strong>, registered in South Africa (registration number 2021/110911/07). Registered office: 2nd Floor, Wembley Square, 1 Solan Road, Gardens, Cape Town, 8001.</li>
+<li><strong>Effer Ventures Group Services (Pty) Ltd</strong>, registered in South Africa (registration number 2021/110911/07). Registered office: 2nd Floor, Wembley Square, 40 Solan Road, Gardens, Cape Town, 8001.</li>
 </ul>
 <p>In this policy, "we", "us" and "our" mean both companies. They work together and share information with each other under a written agreement. Each is responsible for the personal information it handles.</p>
 <p>This policy covers visitors to our website, people who contact us, people at businesses we work with, and people who apply for roles with us. Sections 2 to 11 apply to everyone. Then:</p>
@@ -116,7 +117,7 @@ export const PRIVACY_HTML = `
 <ul>
 <li><strong>Information Officer:</strong> Alex Fenton</li>
 <li><strong>Email:</strong> <a href="mailto:enquiries@effer-ventures.com">enquiries@effer-ventures.com</a></li>
-<li><strong>Post:</strong> 2nd Floor, Wembley Square, 1 Solan Road, Gardens, Cape Town, 8001</li>
+<li><strong>Post:</strong> 2nd Floor, Wembley Square, 40 Solan Road, Gardens, Cape Town, 8001</li>
 </ul>
 <p><strong>Your rights.</strong> You have the right to:</p>
 <ul>

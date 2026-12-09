@@ -221,7 +221,7 @@ revisited.
     Likes and Does sheet (the Notion task "Alex's feedback"); use it word for word, including
     the "&" signs and the quotation marks on Mbali's and Marcus's lines. Only the capitals were
     tidied after review: every line starts with a capital (FC, Chulu, Marcus, Mbali), and
-    Nicayla's and Michael's Likes have no capitals after the commas. Each
+    Juliet's, Nicayla's and Michael's Likes have no capitals after the commas. Each
     takes 1 or 2 lines on desktop and tablet, and up to 3 on phones; Lindyn's Likes takes 3 on
     1440px laptops and portrait tablets too. `keep` in `team` adds an invisible word joiner after
     a hyphen inside a word ("post-apocalyptic") and non-breaking spaces in "11 a side" and
@@ -333,8 +333,9 @@ revisited.
 
 - Alex asked for a privacy policy covering the data held in the UK and South Africa (Notion task
   "Alex's feedback"). The wording is Codi's (`effer-ventures-privacy-policy.md` on that task),
-  used word for word in `data/privacy-policy.js`. Only the layout is added: headings, lists, bold,
-  and links on the web and email addresses. If Codi sends a new version, replace the HTML there
+  used word for word in `data/privacy-policy.js`, except the Cape Town address, corrected to
+  40 Solan Road (the file says 1). Only the layout is added: headings, lists, bold, and links on
+  the web and email addresses. If Codi sends a new version, replace the HTML there
   and check the words still match the file.
 - Laid out like legendseor.com/privacy-policy: a centred title with a short pink underline
   (`.legal-title`), then the wording in a white card (`.legal-card`) on the cool grey band.
