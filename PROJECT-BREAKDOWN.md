@@ -219,7 +219,9 @@ revisited.
     box (`.tm-name` in `site.css`)
   - `likes`, `does`: shown as "Likes:" and "Does:" on the card. Alex's own text, from his
     Likes and Does sheet (the Notion task "Alex's feedback"); use it word for word, including
-    the capitals, the "&" signs and the quotation marks on Mbali's and Marcus's lines. Each
+    the "&" signs and the quotation marks on Mbali's and Marcus's lines. Only the capitals were
+    tidied after review: every line starts with a capital (FC, Chulu, Marcus, Mbali), and
+    Nicayla's and Michael's Likes have no capitals after the commas. Each
     takes 1 or 2 lines on desktop and tablet, and up to 3 on phones; Lindyn's Likes takes 3 on
     1440px laptops and portrait tablets too. `keep` in `team` adds an invisible word joiner after
     a hyphen inside a word ("post-apocalyptic") and non-breaking spaces in "11 a side" and
