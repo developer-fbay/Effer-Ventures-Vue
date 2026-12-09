@@ -63,7 +63,7 @@ html{scroll-padding-top:88px}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px}
 .look{display:grid;grid-template-columns:minmax(0,0.75fr) minmax(0,1.25fr);align-items:center;gap:64px}
 /* Plane: two plain images and a soft white panel, moved with transform and opacity only, so phones can animate them on the GPU. Units are % of the 1600 x 1207 stage. */
-.pl-stage{position:relative;width:100%;width:min(100%,calc(min(520px,calc(100 * var(--svh)) - 136px) * 1.3256));aspect-ratio:1600 / 1207;overflow:hidden}
+.pl-stage{position:relative;width:100%;width:min(100%,calc(520px * 1.3256),calc((100 * var(--svh) - 136px) * 1.3256));aspect-ratio:1600 / 1207;overflow:hidden}
 .pl-scene{position:absolute;left:0;top:-.2486%;width:100%;height:100.2486%;display:block}
 .pl-wipe,.pl-fly{position:absolute;inset:0;transform-origin:0 0;will-change:transform;pointer-events:none}
 .pl-wipe{transform:translate(-15.63%,111.6%)}
@@ -280,3 +280,21 @@ html{scroll-padding-top:66px}
 @media (prefers-reduced-motion:reduce){.hero-lite i{animation:none !important}}
 .hp{position:absolute !important;left:-9999px;width:1px;height:1px;overflow:hidden}
 .btn[disabled]{opacity:.7;cursor:progress}
+/* Contact form: the privacy policy link sits next to the Submit button */
+.send-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.send-row p{font-size:15px;line-height:1.5;color:#58595B}
+.send-row a{color:#00123D;font-weight:400}
+.send-row a:hover{color:#FF66CC}
+/* Privacy policy page, laid out like legendseor.com/privacy-policy: a centred title with a short underline, then the wording in a white card */
+.legal-title{font-size:clamp(34px,calc(3.2 * var(--vw)),52px);font-weight:900;line-height:1.05;letter-spacing:-1.5px;color:#00123D;text-align:center}
+.legal-title::after{content:"";display:block;width:72px;height:4px;border-radius:2px;background:#FF66CC;margin:20px auto 0}
+.legal-card{width:100%;max-width:1080px;background:#FFFFFF;border:1px solid #E6E6EA;border-radius:12px 0;box-shadow:0 6px 18px rgba(0,18,61,.06);padding:clamp(24px,calc(4 * var(--vw)),56px);font-size:17px;line-height:1.75;color:#58595B}
+.legal-card h2{font-size:clamp(24px,calc(2 * var(--vw)),30px);font-weight:900;line-height:1.2;letter-spacing:-.5px;color:#00123D;margin:1.6em 0 .6em}
+.legal-card p{margin:0 0 1em}
+.legal-card ul{margin:0 0 1.1em;padding-left:1.4em}
+.legal-card li{margin-bottom:.35em}
+.legal-card strong{font-weight:800;color:#00123D}
+.legal-card a{color:#7121FF;overflow-wrap:anywhere}
+.legal-card a:hover{color:#00123D}
+.legal-card > :first-child{margin-top:0}
+.legal-card > :last-child{margin-bottom:0}

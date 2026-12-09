@@ -3,6 +3,13 @@
 // Link previews (Slack, LinkedIn, WhatsApp...) need absolute URLs. Switch to https://effer-ventures.com
 // once the domain points at Cloudflare Pages.
 const SITE_URL = 'https://effer-ventures.pages.dev'
+// Privacy policy page (/privacy-policy) and its links. Switch on together with the cookie banner and
+// tracking, not before (the policy describes them). While it's off they only show on localhost (nuxi dev).
+const PRIVACY_LIVE = false
+// The policy's effective date, e.g. '15 December 2026': set it to the day it goes live.
+// Empty shows "[the date it goes live]", as in Codi's wording.
+const PRIVACY_DATE = ''
+
 const DESCRIPTION = "We build great businesses. We don't write cheques and walk away: we give every management team the infrastructure to scale."
 
 export default defineNuxtConfig({
@@ -16,6 +23,10 @@ export default defineNuxtConfig({
     contactWebhookAuthValue: '',
     contactFormSecret: '',        // optional: signs the form token (falls back to the webhook auth value)
     contactFallbackSlackUrl: '',  // optional: Slack incoming webhook used when n8n does not answer
+    public: {
+      privacyLive: PRIVACY_LIVE,
+      privacyDate: PRIVACY_DATE,
+    },
   },
   app: {
     head: {
@@ -50,6 +61,6 @@ export default defineNuxtConfig({
   },
   nitro: {
     preset: 'cloudflare_pages',
-    prerender: { routes: ['/'] },
+    prerender: { routes: PRIVACY_LIVE ? ['/', '/privacy-policy'] : ['/'] },
   },
 })

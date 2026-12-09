@@ -3,12 +3,12 @@
 
 <header style="position: sticky; top: 0; z-index: 10; height: 88px; background: #00123D; border-bottom: 4px solid #FF66CC; box-sizing: border-box;">
 <div class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 84px;">
-<a href="#top" aria-label="Effer Ventures, back to top" style="display: flex;"><img src="/images/logo-white.png" alt="Effer Ventures" style="width: 155px; height: auto; display: block;"></a>
+<a :href="home + '#top'" aria-label="Effer Ventures, back to top" style="display: flex;"><img src="/images/logo-white.png" alt="Effer Ventures" style="width: 155px; height: auto; display: block;"></a>
 <div style="display: flex; align-items: center; gap: 32px;">
 <nav class="nav" aria-label="Main" style="display: flex; gap: 28px; font-weight: 900; font-size: 16px;">
-<a href="#top" style="color: #FF66CC;"><House class="nav-ico" :size="22" :stroke-width="1.25" aria-hidden="true" /><span class="nav-txt">Home</span></a>
-<a href="#what"><Info class="nav-ico" :size="22" :stroke-width="1.25" aria-hidden="true" /><span class="nav-txt">About</span></a>
-<a href="#contact"><Mail class="nav-ico" :size="22" :stroke-width="1.25" aria-hidden="true" /><span class="nav-txt">Contact</span></a>
+<a :href="home + '#top'" style="color: #FF66CC;"><House class="nav-ico" :size="22" :stroke-width="1.25" aria-hidden="true" /><span class="nav-txt">Home</span></a>
+<a :href="home + '#what'"><Info class="nav-ico" :size="22" :stroke-width="1.25" aria-hidden="true" /><span class="nav-txt">About</span></a>
+<a :href="home + '#contact'"><Mail class="nav-ico" :size="22" :stroke-width="1.25" aria-hidden="true" /><span class="nav-txt">Contact</span></a>
 </nav>
 <button class="menu-btn" type="button" aria-label="Open menu" aria-controls="m-menu" aria-expanded="false" @click="toggleMenu" style="background: transparent; border: 1px solid rgba(255,255,255,0.4); border-radius: 12px 0; width: 48px; height: 44px; align-items: center; justify-content: center; color: #FFFFFF;">
 <svg class="m-bars" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><svg class="m-x" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
@@ -16,12 +16,13 @@
 </div>
 </div>
 <nav id="m-menu" class="m-menu" aria-label="Mobile">
-<a href="#top">Home<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
-<a href="#what">About<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
-<a href="#contact">Contact<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a :href="home + '#top'">Home<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a :href="home + '#what'">About<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a :href="home + '#contact'">Contact<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
 </nav>
 </header>
 
+<template v-if="!isPrivacy">
 <section id="top" class="hero sec-full" style="background: #E5EBF1; overflow: hidden;">
 <div class="hero-txt" style="display: flex; flex-direction: column; gap: 20px; padding-block: 64px; padding-right: 24px;">
 <h1 class="gtxt hero-h" style="font-size: clamp(56px, calc(5.2 * var(--vw)), 96px); font-weight: 900; line-height: 1.02; letter-spacing: -2.5px; max-width: 640px;">We build great businesses</h1>
@@ -356,7 +357,10 @@
 <label class="field"><span style="font-size: 15px; color: #00123D; font-weight: 400;">Phone number</span><input type="tel" name="phone" autocomplete="tel" maxlength="30" pattern="[0-9+\(\)\-.\s]{6,30}" title="Digits, spaces and + ( ) - only"></label>
 <label class="field full"><span style="font-size: 15px; color: #00123D; font-weight: 400;">Message<span aria-hidden="true" style="color: #FF66CC;"> *</span></span><textarea required name="message" rows="4" maxlength="5000"></textarea></label>
 </div>
-<button class="btn" type="submit" :disabled="contactSending" :aria-busy="contactSending" style="align-self: flex-start;">{{ contactSending ? 'Sending…' : 'Submit' }}</button>
+<div class="send-row">
+<button class="btn" type="submit" :disabled="contactSending" :aria-busy="contactSending">{{ contactSending ? 'Sending…' : 'Submit' }}</button>
+<p v-if="showPrivacy">See our <a href="/privacy-policy" target="_blank" rel="noopener">privacy policy</a> for how we use your details.</p>
+</div>
 </form>
 </div>
 </section>
@@ -381,6 +385,19 @@
 <button type="button" class="btn" @click="closeFail">Try again</button>
 </div>
 </div>
+</template>
+
+<!-- Privacy policy page (/privacy-policy), laid out like legendseor.com/privacy-policy. Only on localhost until PRIVACY_LIVE in nuxt.config.ts -->
+<main v-else>
+<section id="privacy" class="sec" style="background: #E5EBF1; padding-block: clamp(56px, calc(8 * var(--vh)), 104px);">
+<div class="wrap" style="display: flex; flex-direction: column; align-items: center; gap: clamp(32px, calc(4 * var(--vh)), 56px);">
+<h1 class="legal-title">Privacy policy</h1>
+<!-- Codi's wording, word for word: data/privacy-policy.js -->
+<article class="legal-card" v-html="privacyHtml"></article>
+</div>
+</section>
+</main>
+
 <footer style="background: linear-gradient(50deg, #9855A2 0%, #FF66CC 93%); color: #FFFFFF; padding-block: 64px;">
 <div class="wrap foot">
 <div style="display: flex; flex-direction: column; gap: 20px;">
@@ -395,7 +412,8 @@
 </div>
 <div class="foot-txt" style="display: flex; flex-direction: column; gap: 6px; align-items: flex-end; text-align: right; font-size: 14px; font-weight: 400;">
 <p><a href="mailto:enquiries@effer-ventures.com" style="color: #FFFFFF;">enquiries@effer-ventures.com</a></p>
-<p style="max-width: 460px;">Effer Ventures Limited is registered in England and Wales. No. 13456241. Registered office at Evolution House, Iceni Court, Delft Way, Norwich, Norfolk, England, NR6 6BB.</p>
+<p v-if="showPrivacy"><a href="/privacy-policy" style="color: #FFFFFF;">Privacy policy</a></p>
+<p style="max-width: 460px;">Effer Ventures Limited is registered in England and Wales. No. 13438317. Registered office at Evolution House, Iceni Court, Delft Way, Norwich, Norfolk, England, NR6 6BB.</p>
 </div>
 </div>
 </footer>
@@ -411,31 +429,49 @@ import { House, Info, Mail } from '@lucide/vue'
 // smooth in-page links, footer logo slide-in and the contact thank-you popup.
 export default {
   components: { House, Info, Mail },
+  async setup() {
+    // The privacy policy page (/privacy-policy) and its links in the footer and by the form's Submit button.
+    // They go live together with the cookie banner and tracking (the policy describes them): until
+    // PRIVACY_LIVE is switched on in nuxt.config.ts, only localhost (nuxi dev) shows them.
+    const pub = useRuntimeConfig().public;
+    const showPrivacy = import.meta.dev || pub.privacyLive;
+    const isPrivacy = !!showPrivacy && /^\/privacy-policy\/?$/.test(useRequestURL().pathname);
+    let privacyHtml = '';
+    if (isPrivacy) {
+    useHead({ title: 'Privacy policy | Effer Ventures' });
+    // the wording is only loaded on this page, so the home page doesn't carry it
+    const { PRIVACY_HTML } = await import('~/data/privacy-policy.js');
+    privacyHtml = pub.privacyDate ? PRIVACY_HTML.replace('[the date it goes live]', pub.privacyDate) : PRIVACY_HTML;
+    }
+    // on the privacy page the menu links go back to the home page's sections
+    return { showPrivacy, isPrivacy, privacyHtml, home: isPrivacy ? '/' : '' };
+  },
   data() {
     return { tmLoop: false, tmIdx: 0, contactSending: false }
   },
   computed: {
     team() {
       const team = [
-      // likes and does: the team's own text, signed off by Codi (Notion: "update the team's Likes and Does"), used word for word
+      // likes and does: Alex's own text from his Likes and Does sheet (Notion: "Alex's feedback"), used word for word, capitals, "&" signs and quotation marks included
       // shrink: Alex's cut-out is framed much tighter than the others (his hair touches the top), so it is drawn at 77%, pinned to the right edge, to give him the same head size and space above
-      { name: 'Alex Fenton', likes: 'Watching his kids perform at their school concerts', does: 'Cheers on each and every management team', photo: '/images/team/alex.png', pos: '50% 0%', shrink: 0.77, noPhoto: false, link: 'https://www.linkedin.com/' },
-      { name: 'Charlotte', likes: 'Long walks and cosy evenings by the fire', does: 'Drives strategy and helps build our infrastructure', photo: '/images/team/charlotte.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/charlottejames97/' },
-      { name: 'Mbali', likes: 'Travelling somewhere new, with a good book in the bag', does: 'Picks up whatever needs doing, our true all-rounder', photo: '/images/team/mbali.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/mbali-sibisi-0435461b5/' },
-      { name: 'Juliet', likes: 'A morning hike followed by coffee with family', does: 'Speaks for our customers in every part of the business', photo: '/images/team/juliet.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/julietmey/' },
-      { name: 'Tayla-Jade', likes: 'Family lunches with a view of the mountains or the sea', does: 'Keeps everyone in check and everything on track', photo: '/images/team/tayla-jade.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/tayla-jade-teixeira-548177176/' },
-      { name: 'Lindyn', likes: 'A game of football, then a meal with the family', does: 'Makes sure our teams are happy and looked after', photo: '/images/team/lindyn.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/lindyn-ross-7aaba4252/' },
-      { name: 'Lauren', likes: 'Good food and a day out on a wine farm', does: 'Makes sure every plan we make reaches the market', photo: '/images/team/lauren.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/lauren-gracie-989664165/' },
-      { name: 'Michael', likes: 'Walking the dog, then painting figurines all evening', does: 'Makes sure you can find us online, wherever you look', photo: '/images/team/michael.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/michael-dawson-51439a70/' },
-      { name: 'FC', likes: 'A tidy Excel sheet and a day on a wine farm', does: 'Guards the piggy bank and keeps the finances in order', photo: '/images/team/fc.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/fc-schlebusch-b66156151/' },
-      { name: 'Suvaal', likes: 'Never missing a big match or a new trainer drop', does: "Makes sure there's enough money to keep the lights on", photo: '/images/team/suvaal.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/suvaal-ramdutt-42289b27a/' },
-      { name: 'Austin', likes: 'Tennis and a good post-apocalyptic film after', does: 'Keeps our outbound infrastructure working and healthy', photo: '/images/team/austin.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/austin-fernandez-992338284/' },
-      { name: 'Nicayla', likes: 'Beach days with the dog and a matcha in hand', does: 'Makes our businesses interesting to follow online', photo: '/images/team/nicayla.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/nicayla-de-villiers-588618228/' },
-      { name: 'Marcus', likes: 'Skating all afternoon and gaming into the evening', does: "Turns people's ideas into visuals worth looking at", photo: '/images/team/marcus.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/' },
-      { name: 'Chulu', likes: 'A good book with music playing in the background', does: 'Keeps our sales teams focused and on track', photo: '/images/team/chulu.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/chulumanconxibi/' }
+      { name: 'Alex Fenton', likes: 'Sport, Norwich City FC, his lurcher Tyga', does: 'Cheerleading & Shopkeeping', photo: '/images/team/alex.png', pos: '50% 0%', shrink: 0.77, noPhoto: false, link: 'https://www.linkedin.com/' },
+      { name: 'Charlotte', likes: 'Watching the Excel Olympics, Karaoke', does: 'Everything not elsewhere mentioned & some of that too', photo: '/images/team/charlotte.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/charlottejames97/' },
+      { name: 'Mbali', likes: 'Travelling, thinking about travelling', does: "\"erm, more like what don't I do\"", photo: '/images/team/mbali.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/mbali-sibisi-0435461b5/' },
+      { name: 'Juliet', likes: 'Hiking, Coffee, Family', does: 'Brand, buzz, and big ideas', photo: '/images/team/juliet.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/julietmey/' },
+      { name: 'Tayla-Jade', likes: 'Intense negotiations with children', does: 'Intense negotiations with adults', photo: '/images/team/tayla-jade.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/tayla-jade-teixeira-548177176/' },
+      { name: 'Lindyn', likes: '11 a side football, 5 a side football, Chelsea football club and football', does: 'Keeping the troops motivated and engaged', photo: '/images/team/lindyn.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/lindyn-ross-7aaba4252/' },
+      { name: 'Lauren', likes: 'Wine farms, wine, farms', does: 'Goes to Market', photo: '/images/team/lauren.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/lauren-gracie-989664165/' },
+      { name: 'Michael', likes: 'Fantasy Football, Fantasy Novels, Fantasy Figurines', does: 'Taming the internet', photo: '/images/team/michael.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/michael-dawson-51439a70/' },
+      { name: 'FC', likes: 'Golf, wine, remembering the emo days', does: 'Planning to count, then counting', photo: '/images/team/fc.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/fc-schlebusch-b66156151/' },
+      { name: 'Suvaal', likes: 'Cricket & trainers', does: 'Counting and sometimes, counting again', photo: '/images/team/suvaal.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/suvaal-ramdutt-42289b27a/' },
+      { name: 'Austin', likes: 'Tennis & post-apocalyptic films', does: 'Building the infrastructure so we can actually go to market', photo: '/images/team/austin.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/austin-fernandez-992338284/' },
+      { name: 'Nicayla', likes: 'Beach, Matcha, Dogs', does: 'Breaking the internet', photo: '/images/team/nicayla.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/nicayla-de-villiers-588618228/' },
+      { name: 'Marcus', likes: '"skating, gaming & stuff"', does: 'Making cool stuff look even cooler', photo: '/images/team/marcus.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/' },
+      { name: 'Chulu', likes: 'books, music, boogie', does: 'Building workflows, and policing them', photo: '/images/team/chulu.png', pos: '50% 0%', noPhoto: false, link: 'https://www.linkedin.com/in/chulumanconxibi/' }
       ];
-      // an invisible word joiner after a hyphen inside a word, so 'post-apocalyptic' and 'all-rounder' never split across lines
-      const keep = t => t.replace(/(\w)-(\w)/g, '$1-\u2060$2');
+      // an invisible word joiner after a hyphen inside a word, so 'post-apocalyptic' never splits across lines,
+      // and non-breaking spaces in '11 a side' and '5 a side', so they stay on one line
+      const keep = t => t.replace(/(\w)-(\w)/g, '$1-\u2060$2').replace(/(\d+) a side/g, '$1\u00a0a\u00a0side');
       return team.map(m => ({ ...m, likes: keep(m.likes), does: keep(m.does) }))
     },
     // three runs of the team so the carousel can loop; the outer two are copies, added after load
@@ -512,6 +548,8 @@ export default {
     };
     window.addEventListener('click', this.onAnchor, true);
     this.setupNavShrink();
+    // the privacy policy page has only the header and footer
+    if (this.isPrivacy) { this.footLogos(); return; }
     // this.setupSectionSnap();   // section snapping switched off while debugging scroll feel
     this.onTeamResize = () => this.measureTeam();
     window.addEventListener('resize', this.onTeamResize, { passive: true });
@@ -525,17 +563,7 @@ export default {
     this.setupTeamDrag();
     this.setupGroupCards();
     this.startTeamAuto();
-    // footer group logos slide in when the footer comes into view, and again on the next pass down
-    const fl = document.querySelector('.foot-logos');
-    if (fl && 'IntersectionObserver' in window) {
-    this.ioLogos = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-    if (e.isIntersecting) fl.classList.add('in');
-    else if (e.boundingClientRect.top > 0) fl.classList.remove('in');
-    });
-    }, { threshold: 0.4 });
-    this.ioLogos.observe(fl);
-    } else if (fl) fl.classList.add('in');
+    this.footLogos();
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.calmMotion = reduce;
     this.heroRest();
@@ -590,6 +618,19 @@ export default {
     }
   },
   methods: {
+    // footer group logos slide in when the footer comes into view, and again on the next pass down
+    footLogos() {
+    const fl = document.querySelector('.foot-logos');
+    if (fl && 'IntersectionObserver' in window) {
+    this.ioLogos = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+    if (e.isIntersecting) fl.classList.add('in');
+    else if (e.boundingClientRect.top > 0) fl.classList.remove('in');
+    });
+    }, { threshold: 0.4 });
+    this.ioLogos.observe(fl);
+    } else if (fl) fl.classList.add('in');
+    },
     // the waves rest when nobody can see them: hero off screen, or the phone menu open over it
     heroRest() {
     const hero = document.getElementById('top');

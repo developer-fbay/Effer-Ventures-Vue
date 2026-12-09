@@ -31,6 +31,7 @@ section components is on the to-do list (section 9).
 ```
 app.vue                     the whole page: <template> markup + <script> behaviour
 assets/css/site.css         layout, breakpoints, keyframes, hover and transition rules
+data/privacy-policy.js      the privacy policy wording (Codi's, word for word), as HTML
 server/api/contact.post.ts  contact form route -> n8n webhook
 server/api/contact-token.get.ts  signed form token (anti-spam)
 server/utils/contactGuard.ts     token signing, rate limit and duplicate check
@@ -216,11 +217,13 @@ revisited.
 - **Data**: the `team` computed list. Each entry has:
   - `name`: shown at the bottom-left of the photo, in white on a dark blue, slightly see-through
     box (`.tm-name` in `site.css`)
-  - `likes`, `does`: shown as "Likes:" and "Does:" on the card. The team's own text, signed off
-    by Codi (the Notion task "update the team's Likes and Does"); use it word for word. Each
-    takes 1 or 2 lines on desktop and tablet, and up to 3 on phones and short laptop screens.
-    A hyphen inside a word gets an invisible word joiner after it (`keep` in `team`), so
-    "post-apocalyptic" and "all-rounder" never split across lines
+  - `likes`, `does`: shown as "Likes:" and "Does:" on the card. Alex's own text, from his
+    Likes and Does sheet (the Notion task "Alex's feedback"); use it word for word, including
+    the capitals, the "&" signs and the quotation marks on Mbali's and Marcus's lines. Each
+    takes 1 or 2 lines on desktop and tablet, and up to 3 on phones; Lindyn's Likes takes 3 on
+    1440px laptops and portrait tablets too. `keep` in `team` adds an invisible word joiner after
+    a hyphen inside a word ("post-apocalyptic") and non-breaking spaces in "11 a side" and
+    "5 a side", so they never split across lines
   - `photo`: a path, or `null` to show the placeholder icon
   - `pos`: a CSS `object-position` that sets the crop. The square frame trims the bottom of
     the 4:5 photos, so keep the vertical value at `0%` to keep the whole head in view
@@ -312,6 +315,9 @@ revisited.
 - Three columns: the head illustration, the London HQ and Cape Town addresses, and the form.
 - The email address is a pink badge (`.chip.chip-mail`) and a `mailto:` link.
 - The form, its popups and the server route: section 5.
+- Next to the Submit button (`.send-row`): "See our privacy policy for how we use your details",
+  opening the privacy policy in a new tab so the form isn't lost. Hidden until the privacy
+  policy goes live (see Privacy policy below).
 - On tablet the head is hidden. On phones it shows smaller (220px tall) above the addresses.
 
 ### Footer
@@ -319,6 +325,30 @@ revisited.
 - Pink-to-purple gradient, the white EV logo, white group logos (`.foot-logos`), contact details,
   company registration line.
 - The logos slide in when the footer comes into view. See section 4.
+- A "Privacy policy" link under the email address, hidden until the privacy policy goes live.
+
+### Privacy policy (`/privacy-policy`)
+
+- Alex asked for a privacy policy covering the data held in the UK and South Africa (Notion task
+  "Alex's feedback"). The wording is Codi's (`effer-ventures-privacy-policy.md` on that task),
+  used word for word in `data/privacy-policy.js`. Only the layout is added: headings, lists, bold,
+  and links on the web and email addresses. If Codi sends a new version, replace the HTML there
+  and check the words still match the file.
+- Laid out like legendseor.com/privacy-policy: a centred title with a short pink underline
+  (`.legal-title`), then the wording in a white card (`.legal-card`) on the cool grey band.
+- It's the same `app.vue` with the header and footer: when the address is `/privacy-policy`,
+  `isPrivacy` (from `setup()`) swaps the home sections for `#privacy`, the menu links point back
+  to `/#top`, `/#what` and `/#contact`, the tab title becomes "Privacy policy | Effer Ventures",
+  and `mounted()` only sets up the header, menu and footer logos. The wording is loaded only on
+  this page (a dynamic import), so the home page doesn't carry it.
+- **Not live yet**: it goes live together with the cookie banner and tracking, not before, as
+  the policy describes them (section 9 of the policy). `PRIVACY_LIVE` in `nuxt.config.ts` is
+  `false`, so the live site has neither the page nor its two links (footer, and next to Submit);
+  `/privacy-policy` just shows the home page. Localhost (`npm run dev`) always shows them.
+- **To put it live**: once the cookie banner and tracking are in, set `PRIVACY_DATE` in
+  `nuxt.config.ts` to the go-live date (e.g. '15 December 2026'; it replaces
+  "[the date it goes live]"), set `PRIVACY_LIVE = true`, then push. The build then also
+  prerenders `/privacy-policy`.
 
 ### Popups (thank-you and failed)
 
@@ -655,6 +685,11 @@ Visitor fills the form
 - Team: Alex's and Marcus's real LinkedIn links (both go to linkedin.com for now). A centred,
   same-size framing of all the photos is saved outside the repo in
   Desktop/Effer-Ventures-team-photos/centred-style if we want it later.
+- Cookie banner and tracking, the same as legendseor.com (CookieYes, Google Tag Manager with GA4
+  and Google Ads, Clarity, LinkedIn Insight Tag, Leadinfo, Meta Pixel) with Effer Ventures' own
+  IDs from Codi, plus a Cookie settings link in the footer. Then set the privacy policy's
+  effective date and put the policy, banner and tracking live together (see Privacy policy in
+  section 3).
 - Contact: the Cloudflare rate-limiting rule, and Cloudflare Turnstile if spam gets through.
 - SEO: Open Graph image, Organization schema, sitemap, robots.txt, the WordPress 301 redirects.
 - Launch: add the custom domain to the effer-ventures Pages project and switch DNS, only when
