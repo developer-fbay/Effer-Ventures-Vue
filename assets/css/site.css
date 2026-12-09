@@ -298,3 +298,9 @@ html{scroll-padding-top:66px}
 .legal-card a:hover{color:#00123D}
 .legal-card > :first-child{margin-top:0}
 .legal-card > :last-child{margin-bottom:0}
+/* Footer bottom row: copyright on the left, legal links on the right, under a thin line; stacked and centred on phones */
+.foot-bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;margin-top:48px;padding-top:22px;border-top:1px solid rgba(255,255,255,.35);font-size:14px;font-weight:400;color:#FFFFFF}
+.foot-legal{display:flex;flex-wrap:wrap;gap:8px 24px}
+.foot-legal a{color:#FFFFFF}
+.foot-legal a:hover{color:#00123D}
+@media (max-width:767px){.foot-bottom{flex-direction:column;justify-content:center;text-align:center;margin-top:36px}}

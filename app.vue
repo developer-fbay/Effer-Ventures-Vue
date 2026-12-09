@@ -398,7 +398,7 @@
 </section>
 </main>
 
-<footer style="background: linear-gradient(50deg, #9855A2 0%, #FF66CC 93%); color: #FFFFFF; padding-block: 64px;">
+<footer style="background: linear-gradient(50deg, #9855A2 0%, #FF66CC 93%); color: #FFFFFF; padding: 64px 0 28px;">
 <div class="wrap foot">
 <div style="display: flex; flex-direction: column; gap: 20px;">
 <img src="/images/logo-white.png" alt="Effer Ventures" style="width: 190px; height: auto;">
@@ -412,8 +412,14 @@
 </div>
 <div class="foot-txt" style="display: flex; flex-direction: column; gap: 6px; align-items: flex-end; text-align: right; font-size: 14px; font-weight: 400;">
 <p><a href="mailto:enquiries@effer-ventures.com" style="color: #FFFFFF;">enquiries@effer-ventures.com</a></p>
-<p v-if="showPrivacy"><a href="/privacy-policy" style="color: #FFFFFF;">Privacy policy</a></p>
 <p style="max-width: 460px;">Effer Ventures Limited is registered in England and Wales. No. 13438317. Registered office at Evolution House, Iceni Court, Delft Way, Norwich, Norfolk, England, NR6 6BB.</p>
+</div>
+</div>
+<!-- bottom row: copyright on the left, legal links on the right (Cookie settings goes here too, with the cookie banner) -->
+<div class="wrap">
+<div class="foot-bottom">
+<p>© {{ year }} Effer Ventures</p>
+<nav v-if="showPrivacy" class="foot-legal" aria-label="Legal"><a href="/privacy-policy">Privacy policy</a></nav>
 </div>
 </div>
 </footer>
@@ -444,7 +450,8 @@ export default {
     privacyHtml = pub.privacyDate ? PRIVACY_HTML.replace('[the date it goes live]', pub.privacyDate) : PRIVACY_HTML;
     }
     // on the privacy page the menu links go back to the home page's sections
-    return { showPrivacy, isPrivacy, privacyHtml, home: isPrivacy ? '/' : '' };
+    // the footer's copyright year (the page is built on each push, so it moves on with the first push of a new year)
+    return { showPrivacy, isPrivacy, privacyHtml, home: isPrivacy ? '/' : '', year: new Date().getFullYear() };
   },
   data() {
     return { tmLoop: false, tmIdx: 0, contactSending: false }

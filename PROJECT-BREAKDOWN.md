@@ -327,7 +327,11 @@ revisited.
 - Pink-to-purple gradient, the white EV logo, white group logos (`.foot-logos`), contact details,
   company registration line.
 - The logos slide in when the footer comes into view. See section 4.
-- A "Privacy policy" link under the email address, hidden until the privacy policy goes live.
+- A bottom row (`.foot-bottom`) under a thin white line: "© {year} Effer Ventures" on the left
+  and the legal links (`.foot-legal`) on the right, stacked and centred on phones. The year
+  comes from `setup()` when the page is built, so it moves on with the first push of a new
+  year. The "Privacy policy" link sits there (hidden if the policy is switched off), and the
+  Cookie settings link goes next to it when the cookie banner is added.
 
 ### Privacy policy (`/privacy-policy`)
 
@@ -347,8 +351,8 @@ revisited.
 - **Live since 9 December 2026** (its effective date), ahead of the cookie banner and tracking:
   the Notion task said to wait for them, but it was put live early on request. Section 9 of the
   policy already describes the banner, Clarity and the cookie settings link, so add those next.
-- **The switch**: `PRIVACY_LIVE` in `nuxt.config.ts` shows the page and its two links (footer,
-  and next to Submit) and prerenders `/privacy-policy`. Turned off, the live site has neither
+- **The switch**: `PRIVACY_LIVE` in `nuxt.config.ts` shows the page and its two links (the
+  footer's bottom row, and next to Submit) and prerenders `/privacy-policy`. Turned off, the live site has neither
   and `/privacy-policy` shows the home page; localhost (`npm run dev`) always shows them.
   `PRIVACY_DATE` replaces "[the date it goes live]". If the wording changes, update the date.
 
@@ -689,7 +693,7 @@ Visitor fills the form
   Desktop/Effer-Ventures-team-photos/centred-style if we want it later.
 - Cookie banner and tracking, the same as legendseor.com (CookieYes, Google Tag Manager with GA4
   and Google Ads, Clarity, LinkedIn Insight Tag, Leadinfo, Meta Pixel) with Effer Ventures' own
-  IDs from Codi, plus a Cookie settings link in the footer. The privacy policy is already live
+  IDs from Codi, plus a Cookie settings link in the footer's bottom row. The privacy policy is already live
   and describes them (see Privacy policy in section 3).
 - Contact: the Cloudflare rate-limiting rule, and Cloudflare Turnstile if spam gets through.
 - SEO: Open Graph image, Organization schema, sitemap, robots.txt, the WordPress 301 redirects.
