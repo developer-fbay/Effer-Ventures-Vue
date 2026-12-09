@@ -344,14 +344,13 @@ revisited.
   to `/#top`, `/#what` and `/#contact`, the tab title becomes "Privacy policy | Effer Ventures",
   and `mounted()` only sets up the header, menu and footer logos. The wording is loaded only on
   this page (a dynamic import), so the home page doesn't carry it.
-- **Not live yet**: it goes live together with the cookie banner and tracking, not before, as
-  the policy describes them (section 9 of the policy). `PRIVACY_LIVE` in `nuxt.config.ts` is
-  `false`, so the live site has neither the page nor its two links (footer, and next to Submit);
-  `/privacy-policy` just shows the home page. Localhost (`npm run dev`) always shows them.
-- **To put it live**: once the cookie banner and tracking are in, set `PRIVACY_DATE` in
-  `nuxt.config.ts` to the go-live date (e.g. '15 December 2026'; it replaces
-  "[the date it goes live]"), set `PRIVACY_LIVE = true`, then push. The build then also
-  prerenders `/privacy-policy`.
+- **Live since 9 December 2026** (its effective date), ahead of the cookie banner and tracking:
+  the Notion task said to wait for them, but it was put live early on request. Section 9 of the
+  policy already describes the banner, Clarity and the cookie settings link, so add those next.
+- **The switch**: `PRIVACY_LIVE` in `nuxt.config.ts` shows the page and its two links (footer,
+  and next to Submit) and prerenders `/privacy-policy`. Turned off, the live site has neither
+  and `/privacy-policy` shows the home page; localhost (`npm run dev`) always shows them.
+  `PRIVACY_DATE` replaces "[the date it goes live]". If the wording changes, update the date.
 
 ### Popups (thank-you and failed)
 
@@ -690,9 +689,8 @@ Visitor fills the form
   Desktop/Effer-Ventures-team-photos/centred-style if we want it later.
 - Cookie banner and tracking, the same as legendseor.com (CookieYes, Google Tag Manager with GA4
   and Google Ads, Clarity, LinkedIn Insight Tag, Leadinfo, Meta Pixel) with Effer Ventures' own
-  IDs from Codi, plus a Cookie settings link in the footer. Then set the privacy policy's
-  effective date and put the policy, banner and tracking live together (see Privacy policy in
-  section 3).
+  IDs from Codi, plus a Cookie settings link in the footer. The privacy policy is already live
+  and describes them (see Privacy policy in section 3).
 - Contact: the Cloudflare rate-limiting rule, and Cloudflare Turnstile if spam gets through.
 - SEO: Open Graph image, Organization schema, sitemap, robots.txt, the WordPress 301 redirects.
 - Launch: add the custom domain to the effer-ventures Pages project and switch DNS, only when

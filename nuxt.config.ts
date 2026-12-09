@@ -3,12 +3,12 @@
 // Link previews (Slack, LinkedIn, WhatsApp...) need absolute URLs. Switch to https://effer-ventures.com
 // once the domain points at Cloudflare Pages.
 const SITE_URL = 'https://effer-ventures.pages.dev'
-// Privacy policy page (/privacy-policy) and its links. Switch on together with the cookie banner and
-// tracking, not before (the policy describes them). While it's off they only show on localhost (nuxi dev).
-const PRIVACY_LIVE = false
-// The policy's effective date, e.g. '15 December 2026': set it to the day it goes live.
-// Empty shows "[the date it goes live]", as in Codi's wording.
-const PRIVACY_DATE = ''
+// Privacy policy page (/privacy-policy) and its links in the footer and next to Submit. Live since
+// 9 December 2026, ahead of the cookie banner and tracking (asked for that day). While it's off they only
+// show on localhost (nuxi dev).
+const PRIVACY_LIVE = true
+// The policy's effective date: the day it went live. Empty shows "[the date it goes live]", as in Codi's wording.
+const PRIVACY_DATE = '9 December 2026'
 
 const DESCRIPTION = "We build great businesses. We don't write cheques and walk away: we give every management team the infrastructure to scale."
 
