@@ -1,14 +1,43 @@
 // Effer Ventures one-page site (version 2). Static (prerendered) page hosted on Cloudflare Pages.
 
-// Link previews (Slack, LinkedIn, WhatsApp...) need absolute URLs. Switch to https://effer-ventures.com
-// once the domain points at Cloudflare Pages.
-const SITE_URL = 'https://effer-ventures.pages.dev'
+// Link previews (Slack, LinkedIn, WhatsApp...) need absolute URLs. The domain has pointed at Cloudflare Pages
+// since 11 December 2026 (effer-ventures.pages.dev still works too).
+const SITE_URL = 'https://effer-ventures.com'
 // Privacy policy page (/privacy-policy) and its links in the footer and next to Submit. Live since
 // 9 December 2026, ahead of the cookie banner and tracking (asked for that day). While it's off they only
 // show on localhost (nuxi dev).
 const PRIVACY_LIVE = true
 // The policy's effective date: the day it went live. Empty shows "[the date it goes live]", as in Codi's wording.
 const PRIVACY_DATE = '9 December 2026'
+
+// The old WordPress site's pages (the Wayback Machine's list, December 2026), each sent on with a 301 to the
+// matching part of this page, so old links, bookmarks and search results still land in the right place.
+// Each is matched with and without the trailing slash.
+const OLD_PAGES: Record<string, string> = {
+  '/about-us': '/#what',
+  '/capital-solutions': '/#what',
+  '/our-clients': '/#portfolio',
+  '/contact': '/#contact',
+  '/careers': '/#join',
+  '/apply': '/#join',
+  '/category/careers': '/#join',
+  '/cape-town-group-business-admin-assistant': '/#join',
+  '/cape-town-group-finance-and-payroll-assistant': '/#join',
+  '/cape-town-thinklocum-360-recruitment-consultant-uk-healthcare-market': '/#join',
+  '/cape-town-thinklocum-head-of-recruitment-uk-market': '/#join',
+  '/cape-town-thinklocum-recruitment-resourcer-uk-healthcare-market': '/#join',
+  '/marketing-content-manager-cape-town': '/#join',
+  '/highlights': '/',
+  '/category/uncategorized': '/',
+  '/effer-ventures-announces-thinkworkforce-acquisition-by-bluestones-group': '/',
+  '/new-home': '/',
+  '/maintenance': '/',
+  '/new-starter-onboarding-form': '/',
+}
+const redirects = Object.fromEntries(Object.entries(OLD_PAGES).flatMap(([from, to]) => {
+  const rule = { redirect: { to, statusCode: 301 as const } }
+  return [[from, rule], [from + '/', rule]]
+}))
 
 const DESCRIPTION = "We build great businesses. We don't write cheques and walk away: we give every management team the infrastructure to scale."
 
@@ -59,6 +88,7 @@ export default defineNuxtConfig({
       ],
     },
   },
+  routeRules: redirects,
   nitro: {
     preset: 'cloudflare_pages',
     prerender: { routes: PRIVACY_LIVE ? ['/', '/privacy-policy'] : ['/'] },

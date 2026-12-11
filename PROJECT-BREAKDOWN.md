@@ -672,6 +672,7 @@ Visitor fills the form
 | Copy | directly in the `app.vue` markup |
 | Colours, spacing, breakpoints | `assets/css/site.css` and inline styles |
 | Page title, description, font | `nuxt.config.ts` |
+| Old WordPress page redirects (301s) | `OLD_PAGES` in `nuxt.config.ts` (it also writes `dist/_redirects` at build time) |
 | Where form messages go | the n8n workflow (not this repo) |
 
 ---
@@ -701,6 +702,7 @@ Visitor fills the form
   IDs from Codi, plus a Cookie settings link in the footer's bottom row. The privacy policy is already live
   and describes them (see Privacy policy in section 3).
 - Contact: the Cloudflare rate-limiting rule, and Cloudflare Turnstile if spam gets through.
-- SEO: Open Graph image, Organization schema, sitemap, robots.txt, the WordPress 301 redirects.
-- Launch: add the custom domain to the effer-ventures Pages project and switch DNS, only when
-  Codi says go.
+- SEO: Open Graph image, Organization schema, sitemap, robots.txt. (The old WordPress pages already 301: see `OLD_PAGES`.)
+- Launched on effer-ventures.com on 11 December 2026 (`SITE_URL` in `nuxt.config.ts`). Still to
+  do: make www.effer-ventures.com redirect to effer-ventures.com (on launch day it gave a Cloudflare
+  522 error). That is a Cloudflare dashboard change (DNS and a redirect rule), not this repo.
