@@ -629,6 +629,14 @@ Visitor fills the form
 - The Pages project is **effer-ventures** on the Marketing@fundingbay.co.uk Cloudflare account,
   connected to `developer-fbay/Effer-Ventures-Vue`. Every push to `main` deploys to
   https://effer-ventures.pages.dev; other branches get their own preview URL.
+- Live on **effer-ventures.com** since 11 December 2026 (`SITE_URL` in `nuxt.config.ts`). Set up in
+  the Cloudflare dashboard for the effer-ventures.com zone, not in this repo:
+  - **DNS**: `www` is a CNAME to effer-ventures.com and is **Proxied** (orange cloud), so
+    Cloudflare's rules apply to it. If it is set to "DNS only", www shows a 522 error.
+  - **Rules → Redirect Rules**: "Redirect from WWW to root" (`https://www.*` → `https://${1}`, 301,
+    query string kept).
+  - **SSL/TLS → Edge Certificates → Always Use HTTPS**: on, so `http://www...` reaches that rule.
+    HSTS is off on purpose.
 - Still to set up in Cloudflare: a **rate-limiting rule on `/api/contact`** (from the Notion task).
 
 ### Testing
@@ -703,6 +711,3 @@ Visitor fills the form
   and describes them (see Privacy policy in section 3).
 - Contact: the Cloudflare rate-limiting rule, and Cloudflare Turnstile if spam gets through.
 - SEO: Open Graph image, Organization schema, sitemap, robots.txt. (The old WordPress pages already 301: see `OLD_PAGES`.)
-- Launched on effer-ventures.com on 11 December 2026 (`SITE_URL` in `nuxt.config.ts`). Still to
-  do: make www.effer-ventures.com redirect to effer-ventures.com (on launch day it gave a Cloudflare
-  522 error). That is a Cloudflare dashboard change (DNS and a redirect rule), not this repo.
