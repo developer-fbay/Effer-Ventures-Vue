@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The site's pages, for search engines (robots.txt points here). Add a line when a page is added.
+     Use the same address as the page's canonical tag in app.vue, ending in / -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://effer-ventures.com/</loc></url>
+  <url><loc>https://effer-ventures.com/privacy-policy/</loc></url>
+</urlset>

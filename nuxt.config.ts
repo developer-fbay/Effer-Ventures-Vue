@@ -1,7 +1,8 @@
 // Effer Ventures one-page site (version 2). Static (prerendered) page hosted on Cloudflare Pages.
 
 // Link previews (Slack, LinkedIn, WhatsApp...) need absolute URLs. The domain has pointed at Cloudflare Pages
-// since 11 December 2026 (effer-ventures.pages.dev still works too).
+// since 11 December 2026 (effer-ventures.pages.dev still works too, and its pages name this one as the real
+// copy: the canonical tags in app.vue). public/robots.txt and public/sitemap.xml spell the domain out as well.
 const SITE_URL = 'https://effer-ventures.com'
 // Privacy policy page (/privacy-policy) and its links in the footer and next to Submit. Live since
 // 9 December 2026, ahead of the cookie banner and tracking (asked for that day). While it's off they only
@@ -53,6 +54,7 @@ export default defineNuxtConfig({
     contactFormSecret: '',        // optional: signs the form token (falls back to the webhook auth value)
     contactFallbackSlackUrl: '',  // optional: Slack incoming webhook used when n8n does not answer
     public: {
+      siteUrl: SITE_URL,
       privacyLive: PRIVACY_LIVE,
       privacyDate: PRIVACY_DATE,
     },
@@ -81,6 +83,8 @@ export default defineNuxtConfig({
       ],
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: '/images/triangle.svg' },
+        // iPhone/iPad home-screen icon (180 x 180, the triangle on white); also the logo in the Organization schema
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         // Figtree stands in for Circular until the licensed font files are self-hosted.

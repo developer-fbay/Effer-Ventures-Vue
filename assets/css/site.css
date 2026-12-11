@@ -300,10 +300,10 @@ html{scroll-padding-top:66px}
 .legal-card > :last-child{margin-bottom:0}
 /* Footer bottom row: copyright on the left, legal links on the right, under a thin line; stacked and centred on phones */
 .foot-tilt{position:absolute;left:0;bottom:calc(100% - 1px);display:block;width:100%;height:48px;fill:#FF66CC;pointer-events:none}
-/* room at the bottom of the last section for those layers, so the form and the privacy card clear them */
+/* room at the bottom of the last section for those layers, so the form, the privacy card and the "Page not found" text clear them */
 #contact{padding-bottom:clamp(72px, calc(7 * var(--vh) + 40px), 152px) !important}
-#privacy{padding-bottom:clamp(96px, calc(8 * var(--vh) + 40px), 144px) !important}
-@media (max-width:767px){#contact,#privacy{padding-bottom:88px !important}}
+#privacy,#not-found{padding-bottom:clamp(96px, calc(8 * var(--vh) + 40px), 144px) !important}
+@media (max-width:767px){#contact,#privacy,#not-found{padding-bottom:88px !important}}
 .foot-bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;margin-top:48px;padding-top:22px;border-top:1px solid rgba(255,255,255,.35);font-size:14px;font-weight:400;color:#FFFFFF}
 .foot-legal{display:flex;flex-wrap:wrap;gap:8px 24px}
 .foot-legal a{color:#FFFFFF}

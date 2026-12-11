@@ -1,0 +1,6 @@
+# Cloudflare puts its own rules above these (the managed robots.txt in the Cloudflare dashboard, which
+# turns away AI training crawlers). The rules below are for every crawler those don't name.
+User-agent: *
+Allow: /
+
+Sitemap: https://effer-ventures.com/sitemap.xml

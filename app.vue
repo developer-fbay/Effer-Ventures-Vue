@@ -22,7 +22,7 @@
 </nav>
 </header>
 
-<template v-if="!isPrivacy">
+<template v-if="isHome">
 <section id="top" class="hero sec-full" style="background: #E5EBF1; overflow: hidden;">
 <div class="hero-txt" style="display: flex; flex-direction: column; gap: 20px; padding-block: 64px; padding-right: 24px;">
 <h1 class="gtxt hero-h" style="font-size: clamp(56px, calc(5.2 * var(--vw)), 96px); font-weight: 900; line-height: 1.02; letter-spacing: -2.5px; max-width: 640px;">We build great businesses</h1>
@@ -359,7 +359,7 @@
 </div>
 <div class="send-row">
 <button class="btn" type="submit" :disabled="contactSending" :aria-busy="contactSending">{{ contactSending ? 'Sending…' : 'Submit' }}</button>
-<p v-if="showPrivacy">See our <a href="/privacy-policy" target="_blank" rel="noopener">privacy policy</a> for how we use your details.</p>
+<p v-if="showPrivacy">See our <a href="/privacy-policy/" target="_blank" rel="noopener">privacy policy</a> for how we use your details.</p>
 </div>
 </form>
 </div>
@@ -388,12 +388,23 @@
 </template>
 
 <!-- Privacy policy page (/privacy-policy), laid out like legendseor.com/privacy-policy. Only on localhost until PRIVACY_LIVE in nuxt.config.ts -->
-<main v-else>
+<main v-else-if="isPrivacy">
 <section id="privacy" class="sec" style="background: #E5EBF1; padding-block: clamp(56px, calc(8 * var(--vh)), 104px);">
 <div class="wrap" style="display: flex; flex-direction: column; align-items: center; gap: clamp(32px, calc(4 * var(--vh)), 56px);">
 <h1 class="legal-title">Privacy policy</h1>
 <!-- Codi's wording, word for word: data/privacy-policy.js -->
 <article class="legal-card" v-html="privacyHtml"></article>
+</div>
+</section>
+</main>
+
+<!-- Page not found: every other address, sent with a real 404 (see setup() below) -->
+<main v-else>
+<section id="not-found" class="sec" style="background: #E5EBF1; padding-block: clamp(56px, calc(8 * var(--vh)), 104px);">
+<div class="wrap" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(24px, calc(3 * var(--vh)), 36px); min-height: clamp(280px, calc(40 * var(--vh)), 480px); text-align: center;">
+<h1 class="legal-title">Page not found</h1>
+<p style="max-width: 560px; font-size: 18px;">Sorry, we can't find that page. Our website has changed, so the link you followed may be out of date.</p>
+<a href="/" class="btn">Go to the home page</a>
 </div>
 </section>
 </main>
@@ -421,7 +432,7 @@
 <div class="wrap">
 <div class="foot-bottom">
 <p>© {{ year }} Effer Ventures</p>
-<nav v-if="showPrivacy" class="foot-legal" aria-label="Legal"><a href="/privacy-policy">Privacy policy</a></nav>
+<nav v-if="showPrivacy" class="foot-legal" aria-label="Legal"><a href="/privacy-policy/">Privacy policy</a></nav>
 </div>
 </div>
 </footer>
@@ -443,17 +454,47 @@ export default {
     // PRIVACY_LIVE is switched on in nuxt.config.ts, only localhost (nuxi dev) shows them.
     const pub = useRuntimeConfig().public;
     const showPrivacy = import.meta.dev || pub.privacyLive;
-    const isPrivacy = !!showPrivacy && /^\/privacy-policy\/?$/.test(useRequestURL().pathname);
+    const path = useRequestURL().pathname;
+    const isHome = path === '/';
+    const isPrivacy = !!showPrivacy && /^\/privacy-policy\/?$/.test(path);
+    // (every useHead and the status code must come before the await below: Nuxt loses track of the page after it)
+    // Canonical tags: each page names its address on effer-ventures.com, so search engines treat
+    // effer-ventures.pages.dev as a copy. They match public/sitemap.xml.
+    if (isHome) {
+    useHead({
+    link: [{ rel: 'canonical', href: pub.siteUrl + '/' }],
+    // who we are, for search engines (Google's Organization structured data), with the footer's details
+    script: [{ type: 'application/ld+json', innerHTML: JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: 'Effer Ventures',
+      legalName: 'Effer Ventures Limited',
+      url: pub.siteUrl + '/',
+      logo: pub.siteUrl + '/apple-touch-icon.png',
+      email: 'enquiries@effer-ventures.com',
+      address: { '@type': 'PostalAddress', streetAddress: 'Evolution House, Iceni Court, Delft Way', addressLocality: 'Norwich', addressRegion: 'Norfolk', postalCode: 'NR6 6BB', addressCountry: 'GB' },
+    }) }],
+    });
+    } else if (!isPrivacy) {
+    // Any other address (a mistyped link, an old WordPress page that isn't in OLD_PAGES) gets the "Page not
+    // found" page with a real 404, so search engines drop it instead of listing a copy of the home page.
+    useHead({ title: 'Page not found | Effer Ventures' });
+    setResponseStatus(useRequestEvent(), 404, 'Page Not Found');
+    }
     let privacyHtml = '';
     if (isPrivacy) {
-    useHead({ title: 'Privacy policy | Effer Ventures' });
+    useHead({
+    title: 'Privacy policy | Effer Ventures',
+    link: [{ rel: 'canonical', href: pub.siteUrl + '/privacy-policy/' }],
+    meta: [{ property: 'og:url', content: pub.siteUrl + '/privacy-policy/' }],
+    });
     // the wording is only loaded on this page, so the home page doesn't carry it
     const { PRIVACY_HTML } = await import('~/data/privacy-policy.js');
     privacyHtml = pub.privacyDate ? PRIVACY_HTML.replace('[the date it goes live]', pub.privacyDate) : PRIVACY_HTML;
     }
-    // on the privacy page the menu links go back to the home page's sections
+    // on the other pages the menu links go back to the home page's sections
     // the footer's copyright year (the page is built on each push, so it moves on with the first push of a new year)
-    return { showPrivacy, isPrivacy, privacyHtml, home: isPrivacy ? '/' : '', year: new Date().getFullYear() };
+    return { showPrivacy, isHome, isPrivacy, privacyHtml, home: isHome ? '' : '/', year: new Date().getFullYear() };
   },
   data() {
     return { tmLoop: false, tmIdx: 0, contactSending: false }
@@ -557,8 +598,8 @@ export default {
     };
     window.addEventListener('click', this.onAnchor, true);
     this.setupNavShrink();
-    // the privacy policy page has only the header and footer
-    if (this.isPrivacy) { this.footLogos(); return; }
+    // the privacy policy and "Page not found" pages have only the header and footer around their text
+    if (!this.isHome) { this.footLogos(); return; }
     // this.setupSectionSnap();   // section snapping switched off while debugging scroll feel
     this.onTeamResize = () => this.measureTeam();
     window.addEventListener('resize', this.onTeamResize, { passive: true });

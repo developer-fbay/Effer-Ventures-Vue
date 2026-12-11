@@ -352,14 +352,39 @@ revisited.
   `isPrivacy` (from `setup()`) swaps the home sections for `#privacy`, the menu links point back
   to `/#top`, `/#what` and `/#contact`, the tab title becomes "Privacy policy | Effer Ventures",
   and `mounted()` only sets up the header, menu and footer logos. The wording is loaded only on
-  this page (a dynamic import), so the home page doesn't carry it.
+  this page (a dynamic import), so the home page doesn't carry it. Its real address ends in a slash
+  (`/privacy-policy/`; Cloudflare redirects the one without), so the links, canonical tag and sitemap use that.
 - **Live since 9 December 2026** (its effective date), ahead of the cookie banner and tracking:
   the Notion task said to wait for them, but it was put live early on request. Section 9 of the
   policy already describes the banner, Clarity and the cookie settings link, so add those next.
 - **The switch**: `PRIVACY_LIVE` in `nuxt.config.ts` shows the page and its two links (the
   footer's bottom row, and next to Submit) and prerenders `/privacy-policy`. Turned off, the live site has neither
-  and `/privacy-policy` shows the home page; localhost (`npm run dev`) always shows them.
+  and `/privacy-policy` shows "Page not found"; localhost (`npm run dev`) always shows them.
   `PRIVACY_DATE` replaces "[the date it goes live]". If the wording changes, update the date.
+
+### Page not found (every other address)
+
+- Any address that isn't `/`, `/privacy-policy` or an old WordPress page in `OLD_PAGES` gets the
+  last `<main>` in `app.vue`: "Page not found", a line saying the site has changed, and a "Go to
+  the home page" button, between the usual header and footer. Same grey band and title style as
+  the privacy policy.
+- It's sent with a real **404** status (`setResponseStatus` in `setup()`), so search engines drop
+  the address. (Until 11 December 2026 these addresses showed the home page as a normal page.)
+  These pages aren't prerendered: the Cloudflare worker builds them on request.
+- In `setup()`, every `useHead` call and the status must come before the privacy page's `await`:
+  after an `await`, Nuxt no longer knows which page it's building.
+
+### Search engines and link previews
+
+- **Canonical tags** (`setup()` in `app.vue`): the home page and the privacy policy each name their
+  effer-ventures.com address, so effer-ventures.pages.dev counts as a copy. The 404 page has none.
+- **Organization schema** (`setup()`, home page only): the company's name, legal name, address and
+  email from the footer, for Google. Its logo is `public/apple-touch-icon.png`.
+- **`public/robots.txt`** allows everything and points to the sitemap. Cloudflare's managed
+  robots.txt (a dashboard setting) adds its own block above it that turns away AI training crawlers.
+- **`public/sitemap.xml`** lists the two pages by hand. Add a line when a page is added.
+- **`public/apple-touch-icon.png`**: the triangle on white, 180 x 180, for iPhone home screens.
+- The share card (`public/og.png`) and the title and description are in `nuxt.config.ts`.
 
 ### Popups (thank-you and failed)
 
@@ -681,6 +706,8 @@ Visitor fills the form
 | Colours, spacing, breakpoints | `assets/css/site.css` and inline styles |
 | Page title, description, font | `nuxt.config.ts` |
 | Old WordPress page redirects (301s) | `OLD_PAGES` in `nuxt.config.ts` (it also writes `dist/_redirects` at build time) |
+| "Page not found" wording | the last `<main>` in `app.vue` |
+| A new page | `setup()` in `app.vue` (so it isn't a 404, plus its canonical tag), `public/sitemap.xml`, and the prerender list in `nuxt.config.ts` |
 | Where form messages go | the n8n workflow (not this repo) |
 
 ---
@@ -710,4 +737,5 @@ Visitor fills the form
   IDs from Codi, plus a Cookie settings link in the footer's bottom row. The privacy policy is already live
   and describes them (see Privacy policy in section 3).
 - Contact: the Cloudflare rate-limiting rule, and Cloudflare Turnstile if spam gets through.
-- SEO: Open Graph image, Organization schema, sitemap, robots.txt. (The old WordPress pages already 301: see `OLD_PAGES`.)
+- SEO: submit `https://effer-ventures.com/sitemap.xml` in Google Search Console. The domain already
+  has Google verification records, so someone (probably from the old site) has the property.
