@@ -334,9 +334,10 @@ revisited.
 - A bottom row (`.foot-bottom`) under a thin white line: "© {year} Effer Ventures" on the left
   and the legal links (`.foot-legal`) on the right, stacked and centred on phones. The year
   comes from `setup()` when the page is built, so it moves on with the first push of a new
-  year. The "Privacy policy" link sits there (hidden if the policy is switched off), and the
-  Cookie settings link goes next to it when the cookie banner is added. The footer links stay
-  white on hover.
+  year. The "Privacy policy" link sits there (hidden if the policy is switched off), and next to it
+  "Cookie settings", once the CookieYes ID is filled in (see Cookie banner and tracking). That one is a
+  button with the `cky-banner-element` class, styled like the links: CookieYes reopens the visitor's
+  cookie choices when it's clicked. The footer links stay white on hover.
 
 ### Privacy policy (`/privacy-policy`)
 
@@ -385,6 +386,48 @@ revisited.
 - **`public/sitemap.xml`** lists the two pages by hand. Add a line when a page is added.
 - **`public/apple-touch-icon.png`**: the triangle on white, 180 x 180, for iPhone home screens.
 - The share card (`public/og.png`) and the title and description are in `nuxt.config.ts`.
+
+### Cookie banner and tracking
+
+The same tags as legendseor.com (Notion: "Alex's feedback", part 3): the CookieYes banner, Google Tag
+Manager (GA4 and Google Ads inside it), Microsoft Clarity, Leadinfo, the Meta Pixel and the LinkedIn
+Insight Tag. Everything is in `TRACKING` in `nuxt.config.ts`.
+
+- **Switched on by the IDs.** Each tag is written into the page only when its ID is filled in (just
+  the ID, never the Legends ones), and none at all until `cookieYes` is filled in too, so the banner and
+  the tags go live together. Until then the build prints a warning if other IDs are set. The build stops
+  if an ID doesn't match its format.
+- **IDs so far:** GTM `GTM-MNDCKK6D` (14 December 2026). On that day its published container was
+  version 1 with no tags yet, so GA4 and Google Ads still have to be added in it. Still needed:
+  CookieYes, Clarity, Leadinfo, the Meta Pixel and LinkedIn.
+- **Order in the head:** Google's Consent Mode defaults (everything "denied" except security),
+  then CookieYes (not async, so it's in place first), then GTM, then the other four.
+- **Nothing tracks before the visitor accepts.** The privacy policy promises this:
+  - Google's tags (GA4, Google Ads, set up in the GTM container) wait through Consent Mode. CookieYes
+    sends the update when the visitor accepts, so "Support Google Consent Mode" must be on in CookieYes.
+  - The other four are written as `type="text/plain"` with a `data-cookieyes` category, so the browser
+    doesn't run them. CookieYes runs each one only after its category is accepted: Clarity and Leadinfo
+    as `cookieyes-analytics`; the Meta Pixel and LinkedIn as `cookieyes-advertisement`. Visitors can
+    accept analytics without advertising, and the other way round.
+  - No `<noscript>` fallbacks (Legends has them): without JavaScript nobody can accept cookies.
+- **A sent enquiry** (`trackLead()` in `app.vue`, after the thank-you popup opens) pushes a
+  `generate_lead` event (with `form_name: contact`) to GTM. That's the event to set up the GA4 key event
+  and the Google Ads conversion on. It also sends the Meta Pixel a "Lead". Both do nothing until the
+  visitor has accepted the matching cookies.
+- Not copied from Legends: the Meta Conversions API (server-side events). Legends uses it for its
+  many lead forms; add it here only if Meta's numbers need it.
+- **Set up outside this repo** (whoever owns the accounts):
+  - CookieYes: a site for effer-ventures.com, UK GDPR opt-in banner with Accept all / Reject all /
+    Customise, the Analytics and Advertisement categories, and Google Consent Mode support on.
+  - GTM: the GA4 tag, the Google Ads conversion linker and conversion tag, and the `generate_lead`
+    trigger. Don't add Clarity, Leadinfo, Meta or LinkedIn in GTM as well: they're in the page already,
+    so they'd count twice.
+- **Tested before the IDs came** (14 December 2026), with made-up IDs in a scratch build:
+  - Only the CookieYes and GTM scripts load, Clarity, Leadinfo, Meta and LinkedIn never run, and the
+    consent default is "denied".
+  - With the real IDs, check again on pages.dev that nothing but CookieYes and GTM loads before
+    accepting, then that accepting analytics only brings Clarity, Leadinfo and GA4, and that accepting
+    advertising brings Meta, LinkedIn and Google Ads.
 
 ### Popups (thank-you and failed)
 
@@ -709,6 +752,8 @@ Visitor fills the form
 | "Page not found" wording | the last `<main>` in `app.vue` |
 | A new page | `setup()` in `app.vue` (so it isn't a 404, plus its canonical tag), `public/sitemap.xml`, and the prerender list in `nuxt.config.ts` |
 | Where form messages go | the n8n workflow (not this repo) |
+| Tracking IDs (CookieYes, GTM, Clarity, Leadinfo, Meta, LinkedIn) | `TRACKING` in `nuxt.config.ts` |
+| Which tags fire on a sent enquiry | `trackLead()` in `app.vue` |
 
 ---
 
@@ -732,10 +777,11 @@ Visitor fills the form
 - Team: Alex's and Marcus's real LinkedIn links (both go to linkedin.com for now). A centred,
   same-size framing of all the photos is saved outside the repo in
   Desktop/Effer-Ventures-team-photos/centred-style if we want it later.
-- Cookie banner and tracking, the same as legendseor.com (CookieYes, Google Tag Manager with GA4
-  and Google Ads, Clarity, LinkedIn Insight Tag, Leadinfo, Meta Pixel) with Effer Ventures' own
-  IDs from Codi, plus a Cookie settings link in the footer's bottom row. The privacy policy is already live
-  and describes them (see Privacy policy in section 3).
+- Cookie banner and tracking: the code is ready (see Cookie banner and tracking in section 3) and has
+  the GTM ID. Still needed: Effer Ventures' own IDs from Codi for CookieYes, Clarity, Leadinfo, the Meta
+  Pixel and LinkedIn, put in `TRACKING`; GA4 and Google Ads added in the GTM container; and the
+  CookieYes set-up listed there. Then run the consent
+  checks on pages.dev before it goes live. The privacy policy already describes all of it.
 - Contact: the Cloudflare rate-limiting rule, and Cloudflare Turnstile if spam gets through.
 - SEO: submit `https://effer-ventures.com/sitemap.xml` in Google Search Console. The domain already
   has Google verification records, so someone (probably from the old site) has the property.

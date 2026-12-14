@@ -428,11 +428,13 @@
 <p style="max-width: 460px;">Effer Ventures Limited is registered in England and Wales. No. 13438317. Registered office at Evolution House, Iceni Court, Delft Way, Norwich, Norfolk, England, NR6 6BB.</p>
 </div>
 </div>
-<!-- bottom row: copyright on the left, legal links on the right (Cookie settings goes here too, with the cookie banner) -->
+<!-- bottom row: copyright on the left, legal links on the right. Cookie settings reopens the CookieYes
+     banner's choices (CookieYes opens them for anything with the cky-banner-element class); it shows once
+     TRACKING.cookieYes is set in nuxt.config.ts -->
 <div class="wrap">
 <div class="foot-bottom">
 <p>© {{ year }} Effer Ventures</p>
-<nav v-if="showPrivacy" class="foot-legal" aria-label="Legal"><a href="/privacy-policy/">Privacy policy</a></nav>
+<nav v-if="showPrivacy || cookieBanner" class="foot-legal" aria-label="Legal"><a v-if="showPrivacy" href="/privacy-policy/">Privacy policy</a><button v-if="cookieBanner" type="button" class="cky-banner-element">Cookie settings</button></nav>
 </div>
 </div>
 </footer>
@@ -494,7 +496,7 @@ export default {
     }
     // on the other pages the menu links go back to the home page's sections
     // the footer's copyright year (the page is built on each push, so it moves on with the first push of a new year)
-    return { showPrivacy, isHome, isPrivacy, privacyHtml, home: isHome ? '' : '/', year: new Date().getFullYear() };
+    return { showPrivacy, cookieBanner: pub.cookieBanner, isHome, isPrivacy, privacyHtml, home: isHome ? '' : '/', year: new Date().getFullYear() };
   },
   data() {
     return { tmLoop: false, tmIdx: 0, contactSending: false }
@@ -1100,12 +1102,22 @@ export default {
           return
         }
         this.openThanks()
+        this.trackLead()
       } catch (err) {
         this.openFail()
       } finally {
         clearTimeout(timer)
         this.contactSending = false
       }
+    },
+    // A sent enquiry, for the marketing tags: GTM gets a "generate_lead" event (to set up the GA4 key event
+    // and the Google Ads conversion on) and the Meta Pixel a "Lead". Google's tags only count it once the
+    // visitor has accepted (Consent Mode), and fbq only exists after advertising cookies are accepted.
+    trackLead() {
+      try {
+        if (Array.isArray(window.dataLayer)) window.dataLayer.push({ event: 'generate_lead', form_name: 'contact' })
+        if (typeof window.fbq === 'function') window.fbq('track', 'Lead', { content_name: 'contact-form' })
+      } catch (err) { /* tracking must never break the form */ }
     },
     teamPrev() { this.teamMove(-1) },
     teamNext() { this.teamMove(1) },
