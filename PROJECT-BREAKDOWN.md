@@ -433,6 +433,14 @@ Insight Tag. Everything is in `TRACKING` in `nuxt.config.ts`.
   visitor has accepted the matching cookies.
 - Not copied from Legends: the Meta Conversions API (server-side events). Legends uses it for its
   many lead forms; add it here only if Meta's numbers need it.
+- **How it looks:** CookieYes adds its own styles and inline colours, and the "Cookie notice" block at the
+  end of `assets/css/site.css` overrides them (font, colours, cut corners, pink top line, site buttons), so
+  colours changed in the CookieYes dashboard won't show. The wording does come from the dashboard.
+  - Accept and Reject look the same on purpose: refusing has to be as easy as accepting.
+  - CookieYes's floating button is hidden. "Cookie settings" in the footer is the only way back to the
+    choices, so it has to stay on every page.
+  - The notice is wide and low, and tighter on short screens, so the headline shows above it. On phones it's
+    a card with Reject and Accept side by side.
 - **Set up outside this repo** (whoever owns the accounts):
   - CookieYes: a site for effer-ventures.com, UK GDPR opt-in banner with Accept all / Reject all /
     Customise, the Analytics and Advertisement categories, and Google Consent Mode support on.

@@ -127,6 +127,8 @@ html{scroll-padding-top:88px}
 @media (max-width:1279px) and (min-width:1025px){.tm-card{flex-basis:calc((100% - 48px) / 3)}}
 @media (max-width:1024px){.tm-card{flex-basis:calc((100% - 24px) / 2)}}
 @media (max-width:767px){.tm-card{flex-basis:82%}.tm-arrow{width:36px !important;height:36px !important;flex-basis:36px !important}}
+/* small phones: the arrows and dots sit closer together, or the row is wider than the screen and the whole page slides sideways */
+@media (max-width:430px){.tm-controls{gap:10px !important}.tm-controls > div{gap:4px !important}}
 @media (prefers-reduced-motion:reduce){.tm-track{scroll-behavior:auto !important}.tm-card{transition:none}.tm-card:hover{transform:none}}
 .port-top{display:grid;grid-template-columns:minmax(0,1fr) 300px;align-items:end;gap:24px}
 .port-top{grid-template-columns:minmax(0,1fr) !important}
@@ -310,3 +312,81 @@ html{scroll-padding-top:66px}
 /* Cookie settings is a button (it opens the CookieYes choices, it doesn't go anywhere), made to look like the links */
 .foot-legal button{font:inherit;color:#FFFFFF;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
 @media (max-width:767px){.foot-bottom{flex-direction:column;justify-content:center;text-align:center;margin-top:36px}}
+/* Cookie notice (CookieYes). Its script adds the notice and the choices panel straight into <body>, outside .ev, with its own styles and inline colours.
+   These rules dress them like the rest of the site; !important is only there to beat the inline colours. Accept and Reject look the same on purpose: refusing has to be as easy as accepting. */
+body .cky-consent-container,body .cky-modal{font-family:'Figtree','Helvetica Neue',Arial,sans-serif;font-size:16px;font-weight:400;line-height:1.5;color:#58595B}
+body .cky-consent-container *,body .cky-modal *{box-sizing:border-box}
+body .cky-overlay{background:rgba(0,18,61,.55);opacity:1;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+/* the notice: wide and low, so it stays clear of the headline on laptops */
+body .cky-consent-container{left:24px;bottom:24px;width:540px;max-width:calc(100% - 48px);border-radius:24px 0;box-shadow:0 30px 80px rgba(0,18,61,.3)}
+body .cky-consent-container .cky-consent-bar{padding:22px 28px 26px;background:#FFFFFF !important;border:0;border-top:5px solid #FF66CC !important;border-radius:24px 0;box-shadow:none}
+body .cky-notice .cky-title{margin:0 0 8px;font-size:26px;font-weight:900;letter-spacing:-.6px;line-height:1.15;color:#00123D !important}
+body .cky-notice .cky-notice-des,body .cky-notice .cky-notice-des *{font-size:15px;line-height:1.55;color:#58595B !important}
+body .cky-notice .cky-notice-des{overflow-y:auto}
+body .cky-notice .cky-notice-des a,body .cky-notice .cky-notice-des button.cky-policy,body .cky-modal .cky-show-desc-btn,body .cky-modal a.cky-policy{border:0;font-weight:400;color:#7121FF !important}
+body .cky-notice .cky-notice-des a:hover,body .cky-notice .cky-notice-des button.cky-policy:hover,body .cky-modal .cky-show-desc-btn:hover,body .cky-modal a.cky-policy:hover{color:#00123D !important}
+/* three equal buttons in a row; on phones Reject and Accept sit side by side with the third one underneath */
+body .cky-notice .cky-notice-btn-wrapper{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+body .cky-notice .cky-notice-btn-wrapper .cky-btn{order:0;width:100%;min-height:48px;font-size:13px;letter-spacing:2px}
+/* buttons, in the notice and the panel: the site's .btn */
+body .cky-consent-container .cky-btn,body .cky-modal .cky-btn{min-height:52px;margin:0;padding:12px 10px;font-size:14px;font-weight:400;line-height:1.3;letter-spacing:3px;text-transform:uppercase;color:#FFFFFF !important;background:#FF66CC !important;border:0;border-radius:12px 0;transition:background-color .45s ease,color .45s ease}
+body .cky-consent-container .cky-btn:hover,body .cky-modal .cky-btn:hover{color:#FFFFFF !important;background:#00123D !important;filter:none}
+body .cky-consent-container .cky-btn-customize,body .cky-modal .cky-btn-preferences{color:#00123D !important;background:#FFFFFF !important;box-shadow:inset 0 0 0 2px #00123D}
+body .cky-consent-container button:focus-visible,body .cky-consent-container a:focus-visible,body .cky-modal button:focus-visible,body .cky-modal a:focus-visible,body .cky-modal input:focus-visible{outline:3px solid #FF66CC !important;outline-offset:2px}
+/* the choices panel */
+body .cky-modal{border-radius:24px 0;box-shadow:0 30px 80px rgba(0,18,61,.3)}
+body .cky-modal.cky-modal-open{transition-duration:.45s}
+body .cky-modal .cky-preference-center{max-height:calc(84 * var(--vh));color:#58595B !important;border-color:#E6E6EA !important;border-top:5px solid #FF66CC !important;border-radius:24px 0}
+body .cky-modal .cky-preference-header{padding:24px 32px 20px}
+body .cky-modal .cky-preference-title{font-size:28px;font-weight:900;letter-spacing:-.8px;line-height:1.15;color:#00123D !important}
+body .cky-modal .cky-btn-close{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin:-8px -12px -8px 12px;border-radius:12px 0;transition:background-color .3s ease}
+body .cky-modal .cky-btn-close:hover{background:#E5EBF1}
+body .cky-modal .cky-btn-close img{width:14px;height:14px}
+body .cky-modal .cky-preference-body-wrapper{padding:0 32px}
+body .cky-modal .cky-preference-content-wrapper,body .cky-modal .cky-accordion-header-des{font-size:15px;line-height:1.6;color:#58595B !important}
+body .cky-modal .cky-preference-content-wrapper{padding:18px 0}
+body .cky-modal .cky-preference-content-wrapper *,body .cky-modal .cky-accordion-header-des *{font-size:15px}
+body .cky-modal .cky-accordion-header-des{margin:6px 0 18px}
+body .cky-modal .cky-accordion-header-des p{margin:0}
+body .cky-modal .cky-accordion .cky-accordion-item{margin-top:18px}
+body .cky-modal .cky-accordion-header .cky-accordion-btn{font-size:18px;font-weight:800;letter-spacing:-.3px;color:#00123D !important}
+body .cky-modal .cky-accordion-chevron i::before{width:8px;height:8px;border-width:0 2px 2px 0;border-color:#FF66CC}
+body .cky-modal .cky-always-active{font-weight:800;color:#7121FF !important}
+body .cky-modal .cky-audit-table{color:#58595B !important;background:#E5EBF1 !important;border-color:#FFFFFF !important;border-radius:12px 0}
+body .cky-modal .cky-audit-table .cky-empty-cookies-text,body .cky-modal .cky-audit-table .cky-cookie-des-table{padding:14px 18px;font-size:14px}
+body .cky-modal .cky-cookie-des-table li div:first-child{font-weight:800;color:#00123D}
+/* the on/off switches: CookieYes shows them once a category has cookies listed */
+body .cky-modal .cky-switch input[type="checkbox"]{flex:none;background:#8C8F99 !important}
+body .cky-modal .cky-switch input[type="checkbox"]:checked{background:#7121FF !important}
+body .cky-modal .cky-prefrence-btn-wrapper{gap:10px;padding:20px 32px 24px}
+body .cky-modal [data-cky-tag="detail-powered-by"]{padding:8px 32px !important;color:#00123D !important;background:#E5EBF1 !important;border-radius:0 !important}
+/* CookieYes's floating button is hidden: "Cookie settings" in the footer opens the same panel on every page, so keep that link */
+body .cky-btn-revisit-wrapper{display:none !important}
+/* short laptop screens: a tighter notice, so the headline still shows above it */
+@media (min-width:577px) and (max-height:700px){
+body .cky-consent-container{left:16px;bottom:16px}
+body .cky-consent-container .cky-consent-bar{padding:14px 24px 18px}
+body .cky-notice .cky-title{margin-bottom:4px;font-size:22px}
+body .cky-notice .cky-notice-des,body .cky-notice .cky-notice-des *{font-size:14px;line-height:1.45}
+body .cky-notice .cky-notice-btn-wrapper{margin-top:12px}
+body .cky-notice .cky-notice-btn-wrapper .cky-btn{min-height:44px;padding-block:8px}
+}
+@media (max-width:576px){
+body .cky-consent-container{left:12px;right:12px;bottom:12px;bottom:max(12px,env(safe-area-inset-bottom));width:auto;max-width:none}
+body .cky-consent-container .cky-consent-bar{padding:20px 20px 22px}
+body .cky-notice .cky-title,body .cky-notice .cky-notice-des,body .cky-notice .cky-notice-btn-wrapper{padding:0}
+body .cky-notice .cky-title{font-size:22px}
+body .cky-notice .cky-notice-btn-wrapper{grid-template-columns:1fr 1fr;margin-top:16px}
+body .cky-notice .cky-notice-btn-wrapper .cky-btn-customize{order:1;grid-column:1 / -1}
+body .cky-consent-container .cky-btn,body .cky-modal .cky-btn{min-height:48px;padding:10px 8px;font-size:13px;letter-spacing:2px}
+body .cky-modal{width:100%;border-radius:0}
+body .cky-modal .cky-preference-center{max-height:calc(100 * var(--svh));border-radius:0}
+body .cky-modal .cky-preference-header{padding:18px 20px 16px}
+body .cky-modal .cky-preference-title{font-size:22px}
+body .cky-modal .cky-preference-body-wrapper{padding:0 20px}
+body .cky-modal .cky-prefrence-btn-wrapper{display:grid;grid-template-columns:1fr 1fr;padding:16px 20px}
+body .cky-modal .cky-prefrence-btn-wrapper .cky-btn{order:0}
+body .cky-modal .cky-prefrence-btn-wrapper .cky-btn-preferences{order:1;grid-column:1 / -1}
+body .cky-modal [data-cky-tag="detail-powered-by"]{padding:8px 20px !important}
+}
+@media (prefers-reduced-motion:reduce){body .cky-modal,body .cky-modal.cky-modal-open,body .cky-modal *,body .cky-consent-container *{transition:none !important}}
