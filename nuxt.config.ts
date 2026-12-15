@@ -48,7 +48,7 @@ const DESCRIPTION = "We build great businesses. We don't write cheques and walk 
 // the banner and the tags go live together (the Notion task asks for that). The footer's Cookie settings
 // link appears with the banner. The build stops if an ID doesn't look right, so a typo can't break the page.
 const TRACKING = {
-  cookieYes: '',  // CookieYes site key: the code after client_data/ in the script address CookieYes gives
+  cookieYes: '61dde2af9d23da17723253f75c2637fc',  // CookieYes site key (from Codi, 14 December 2026): the code after client_data/ in its script address
   gtm: 'GTM-MNDCKK6D',  // Google Tag Manager container (from Codi, 14 December 2026). GA4 and Google Ads are set up inside it.
   clarity: '',    // Microsoft Clarity project ID
   leadinfo: '',   // Leadinfo site ID, LI-XXXXXXXXXXXXX
@@ -70,17 +70,53 @@ for (const [name, id] of Object.entries(TRACKING) as [keyof typeof TRACKING, str
 // - Google tags (GA4, Google Ads) live in the GTM container and wait through Consent Mode: everything
 //   starts "denied" and CookieYes sends the update when the visitor accepts ("Support Google Consent
 //   Mode" must be on in CookieYes).
-// - The other tags are held back by CookieYes itself: they're written as type="text/plain" with a
-//   data-cookieyes category, and CookieYes runs each one only after that category is accepted.
-//   Clarity and Leadinfo count as analytics; the Meta Pixel and LinkedIn as advertising.
+// - The other tags wait in a small loader that listens to CookieYes ("cookieyes_banner_load" when the page
+//   opens, "cookieyes_consent_update" when the visitor chooses) and starts each tag once its category is
+//   accepted. Clarity and Leadinfo count as analytics; the Meta Pixel and LinkedIn as advertising. If the
+//   visitor later turns off a category whose tags are already running, the page reloads so they stop.
+//   (CookieYes's own type="text/plain" blocking doesn't work for these: it only brings back a script's
+//   src, so inline snippets like these never ran. Tested 14 December 2026.)
 // - No <noscript> fallbacks: without JavaScript nobody can accept cookies, so nothing should track them.
 // Without the banner there are no tags at all (the IDs are kept for when it's added).
 const T = TRACKING.cookieYes ? TRACKING : { cookieYes: '', gtm: '', clarity: '', leadinfo: '', metaPixel: '', linkedin: '' }
 if (!TRACKING.cookieYes && Object.values(TRACKING).some(Boolean)) {
   console.warn('nuxt.config.ts: tracking IDs are set but TRACKING.cookieYes is empty, so no tags are added until it is.')
 }
-const heldBack = (category: 'analytics' | 'advertisement', js: string) =>
-  ({ type: 'text/plain', 'data-cookieyes': `cookieyes-${category}`, innerHTML: js })
+// Each tag's snippet, run by the loader with `ok` = the accepted categories.
+const CONSENT_TAGS = {
+  analytics: [
+    // Clarity is told the consent too, as Microsoft asks for visitors in the UK and EU
+    ...(T.clarity ? ['(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};'
+      + 't=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})'
+      + `(window,document,"clarity","script","${T.clarity}");`
+      + "clarity('consentv2',{ad_Storage:ok.advertisement?'granted':'denied',analytics_Storage:'granted'});"] : []),
+    ...(T.leadinfo ? ['(function(l,e,a,d,i,n,f,o){if(!l[i]){l.GlobalLeadinfoNamespace=l.GlobalLeadinfoNamespace||[];'
+      + 'l.GlobalLeadinfoNamespace.push(i);l[i]=function(){(l[i].q=l[i].q||[]).push(arguments)};l[i].t=l[i].t||n;l[i].q=l[i].q||[];'
+      + 'o=e.createElement(a);f=e.getElementsByTagName(a)[0];o.async=1;o.src=d;f.parentNode.insertBefore(o,f);}}'
+      + `(window,document,'script','https://cdn.leadinfo.net/ping.js','leadinfo','${T.leadinfo}'));`] : []),
+  ],
+  advertisement: [
+    ...(T.metaPixel ? ['!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};'
+      + 'if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;'
+      + 's=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");'
+      + `fbq('init','${T.metaPixel}');fbq('track','PageView');`] : []),
+    ...(T.linkedin ? [`window._linkedin_partner_id="${T.linkedin}";window._linkedin_data_partner_ids=window._linkedin_data_partner_ids||[];`
+      + 'window._linkedin_data_partner_ids.push(window._linkedin_partner_id);(function(l){if(!l){window.lintrk=function(a,b){window.lintrk.q.push([a,b])};window.lintrk.q=[]}'
+      + 'var s=document.getElementsByTagName("script")[0];var b=document.createElement("script");b.type="text/javascript";b.async=true;'
+      + 'b.src="https://snap.licdn.com/li.lms-analytics/insight.min.js";s.parentNode.insertBefore(b,s);})(window.lintrk);'] : []),
+  ],
+}
+const hasConsentTags = CONSENT_TAGS.analytics.length + CONSENT_TAGS.advertisement.length > 0
+const CONSENT_LOADER = '(function(){var tags={'
+  + (Object.keys(CONSENT_TAGS) as (keyof typeof CONSENT_TAGS)[])
+    .map(cat => `${cat}:[${CONSENT_TAGS[cat].map(js => `function(ok){${js}}`).join(',')}]`).join(',')
+  + '},on={};'
+  + 'function run(ok){for(var k in tags)if(ok[k]&&!on[k]){on[k]=1;tags[k].forEach(function(f){try{f(ok)}catch(e){}})}}'
+  + "document.addEventListener('cookieyes_banner_load',function(e){run((e.detail||{}).categories||{})});"
+  + "document.addEventListener('cookieyes_consent_update',function(e){var d=e.detail||{},ok={};"
+  + '(d.accepted||[]).forEach(function(k){ok[k]=1});'
+  + 'if((d.rejected||[]).some(function(k){return on[k]}))return location.reload();run(ok)});'
+  + '})();'
 const TRACKING_SCRIPTS = [
   ...(T.gtm ? [{ innerHTML: "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}"
     + "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',"
@@ -91,22 +127,7 @@ const TRACKING_SCRIPTS = [
   ...(T.gtm ? [{ innerHTML: "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});"
     + "var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;"
     + `j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${T.gtm}');` }] : []),
-  ...(T.clarity ? [heldBack('analytics', '(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};'
-    + 't=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})'
-    + `(window,document,"clarity","script","${T.clarity}");`)] : []),
-  ...(T.leadinfo ? [heldBack('analytics', '(function(l,e,a,d,i,n,f,o){if(!l[i]){l.GlobalLeadinfoNamespace=l.GlobalLeadinfoNamespace||[];'
-    + 'l.GlobalLeadinfoNamespace.push(i);l[i]=function(){(l[i].q=l[i].q||[]).push(arguments)};l[i].t=l[i].t||n;l[i].q=l[i].q||[];'
-    + 'o=e.createElement(a);f=e.getElementsByTagName(a)[0];o.async=1;o.src=d;f.parentNode.insertBefore(o,f);}}'
-    + `(window,document,'script','https://cdn.leadinfo.net/ping.js','leadinfo','${T.leadinfo}'));`)] : []),
-  ...(T.metaPixel ? [heldBack('advertisement', '!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};'
-    + 'if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;'
-    + 's=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");'
-    + `fbq('init','${T.metaPixel}');fbq('track','PageView');`)] : []),
-  // LinkedIn asks for the end of the page
-  ...(T.linkedin ? [{ ...heldBack('advertisement', `_linkedin_partner_id="${T.linkedin}";window._linkedin_data_partner_ids=window._linkedin_data_partner_ids||[];`
-    + 'window._linkedin_data_partner_ids.push(_linkedin_partner_id);(function(l){if(!l){window.lintrk=function(a,b){window.lintrk.q.push([a,b])};window.lintrk.q=[]}'
-    + 'var s=document.getElementsByTagName("script")[0];var b=document.createElement("script");b.type="text/javascript";b.async=true;'
-    + 'b.src="https://snap.licdn.com/li.lms-analytics/insight.min.js";s.parentNode.insertBefore(b,s);})(window.lintrk);'), tagPosition: 'bodyClose' as const }] : []),
+  ...(T.cookieYes && hasConsentTags ? [{ innerHTML: CONSENT_LOADER }] : []),
 ]
 
 export default defineNuxtConfig({

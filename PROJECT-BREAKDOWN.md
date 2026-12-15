@@ -356,8 +356,9 @@ revisited.
   this page (a dynamic import), so the home page doesn't carry it. Its real address ends in a slash
   (`/privacy-policy/`; Cloudflare redirects the one without), so the links, canonical tag and sitemap use that.
 - **Live since 9 December 2026** (its effective date), ahead of the cookie banner and tracking:
-  the Notion task said to wait for them, but it was put live early on request. Section 9 of the
-  policy already describes the banner, Clarity and the cookie settings link, so add those next.
+  the Notion task said to wait for them, but it was put live early on request. The banner and the
+  cookie settings link followed on 15 December 2026. Section 9 of the policy also describes Clarity,
+  which is still waiting for its ID.
 - **The switch**: `PRIVACY_LIVE` in `nuxt.config.ts` shows the page and its two links (the
   footer's bottom row, and next to Submit) and prerenders `/privacy-policy`. Turned off, the live site has neither
   and `/privacy-policy` shows "Page not found"; localhost (`npm run dev`) always shows them.
@@ -397,18 +398,34 @@ Insight Tag. Everything is in `TRACKING` in `nuxt.config.ts`.
   the ID, never the Legends ones), and none at all until `cookieYes` is filled in too, so the banner and
   the tags go live together. Until then the build prints a warning if other IDs are set. The build stops
   if an ID doesn't match its format.
-- **IDs so far:** GTM `GTM-MNDCKK6D` (14 December 2026). On that day its published container was
-  version 1 with no tags yet, so GA4 and Google Ads still have to be added in it. Still needed:
-  CookieYes, Clarity, Leadinfo, the Meta Pixel and LinkedIn.
+- **IDs so far:** GTM `GTM-MNDCKK6D` and CookieYes `61dde2af9d23da17723253f75c2637fc` (both 14
+  December 2026). On that day GTM's published container was version 1 with no tags yet, so GA4 and
+  Google Ads still have to be added in it. GA4's measurement ID is `G-6ZCE4S1Y3X`: it goes in a Google
+  tag inside the GTM container, not in this repo. Still needed: Clarity, Leadinfo, the Meta Pixel and
+  LinkedIn.
+- **CookieYes only works on effer-ventures.com.** Its script checks the address it's on. On
+  effer-ventures.pages.dev or localhost it stops with a console error and shows no banner, so none of the
+  four tags it controls can run there (GTM still loads, with consent "denied"). Test the banner on the
+  real domain, or locally as described under Tested below.
+- **Don't add `GTM-W2NRWHZM`.** That's the "Google tag" Google made with the GA4 property (it only
+  sends GA4). The site uses GTM-MNDCKK6D as its one container (decided 14 December 2026); loading both
+  would count every visit twice. GA4's set-up page will say its tag isn't detected; that's expected.
 - **Order in the head:** Google's Consent Mode defaults (everything "denied" except security),
-  then CookieYes (not async, so it's in place first), then GTM, then the other four.
+  then CookieYes (not async, so it's in place first), then GTM, then the loader for the other four
+  (only when at least one of their IDs is filled in).
 - **Nothing tracks before the visitor accepts.** The privacy policy promises this:
   - Google's tags (GA4, Google Ads, set up in the GTM container) wait through Consent Mode. CookieYes
     sends the update when the visitor accepts, so "Support Google Consent Mode" must be on in CookieYes.
-  - The other four are written as `type="text/plain"` with a `data-cookieyes` category, so the browser
-    doesn't run them. CookieYes runs each one only after its category is accepted: Clarity and Leadinfo
-    as `cookieyes-analytics`; the Meta Pixel and LinkedIn as `cookieyes-advertisement`. Visitors can
-    accept analytics without advertising, and the other way round.
+  - The other four wait in a small loader script (`CONSENT_LOADER`). It listens for CookieYes's
+    `cookieyes_banner_load` event (when the page opens, with the visitor's saved choices) and
+    `cookieyes_consent_update` (when they choose), and starts each tag once its category is accepted:
+    Clarity and Leadinfo with Analytics, the Meta Pixel and LinkedIn with Advertisement. Visitors can
+    accept one without the other. Clarity is also told the consent (`consentv2`).
+  - If a visitor turns off a category whose tags are already running (Cookie settings in the footer),
+    the page reloads so they stop.
+  - Don't switch to CookieYes's own `type="text/plain"` / `data-cookieyes` blocking. It was tried
+    first: on consent CookieYes only brings back a script's `src`, so inline snippets like these never
+    ran.
   - No `<noscript>` fallbacks (Legends has them): without JavaScript nobody can accept cookies.
 - **A sent enquiry** (`trackLead()` in `app.vue`, after the thank-you popup opens) pushes a
   `generate_lead` event (with `form_name: contact`) to GTM. That's the event to set up the GA4 key event
@@ -419,15 +436,29 @@ Insight Tag. Everything is in `TRACKING` in `nuxt.config.ts`.
 - **Set up outside this repo** (whoever owns the accounts):
   - CookieYes: a site for effer-ventures.com, UK GDPR opt-in banner with Accept all / Reject all /
     Customise, the Analytics and Advertisement categories, and Google Consent Mode support on.
+    Once the tags are live, run a cookie scan in CookieYes and publish, so each category lists its
+    cookies. On 14 December 2026 no category had any cookies, and the Customise panel showed the
+    categories with no on/off switches (it seems CookieYes hides a category's switch while the
+    category is empty). Until then visitors can only accept or reject everything.
   - GTM: the GA4 tag, the Google Ads conversion linker and conversion tag, and the `generate_lead`
     trigger. Don't add Clarity, Leadinfo, Meta or LinkedIn in GTM as well: they're in the page already,
     so they'd count twice.
-- **Tested before the IDs came** (14 December 2026), with made-up IDs in a scratch build:
-  - Only the CookieYes and GTM scripts load, Clarity, Leadinfo, Meta and LinkedIn never run, and the
-    consent default is "denied".
-  - With the real IDs, check again on pages.dev that nothing but CookieYes and GTM loads before
-    accepting, then that accepting analytics only brings Clarity, Leadinfo and GA4, and that accepting
-    advertising brings Meta, LinkedIn and Google Ads.
+- **Tested** (14 December 2026) on a local build with the real CookieYes and GTM IDs and made-up IDs
+  for the other four. Chrome opened it as effer-ventures.com using
+  `--host-resolver-rules="MAP effer-ventures.com 127.0.0.1"`, plus
+  `--unsafely-treat-insecure-origin-as-secure` for the http address (CookieYes's `cookieyes-consent`
+  cookie is Secure, so without it nothing is remembered):
+  - Before answering: only CookieYes and GTM load, consent is "denied" and none of the four run.
+  - Reject all: nothing more loads, and nothing on the next visit either.
+  - Accept all: Google's consent turns "granted" and all four load. On the next visit they start
+    straight away, with no banner.
+  - Analytics only brings Clarity and Leadinfo; Advertisement only brings Meta and LinkedIn. These
+    were tested by sending CookieYes's events, because the Customise switches weren't showing yet.
+  - Turning a category off again reloads the page, and nothing runs after.
+  - With the build as it goes live (CookieYes and GTM only): the banner shows, choices are
+    remembered, and there are no console errors.
+  - When the other IDs come in, check again on effer-ventures.com in a private window: nothing but
+    CookieYes and GTM before choosing, then the right tags for each choice.
 
 ### Popups (thank-you and failed)
 
@@ -777,11 +808,14 @@ Visitor fills the form
 - Team: Alex's and Marcus's real LinkedIn links (both go to linkedin.com for now). A centred,
   same-size framing of all the photos is saved outside the repo in
   Desktop/Effer-Ventures-team-photos/centred-style if we want it later.
-- Cookie banner and tracking: the code is ready (see Cookie banner and tracking in section 3) and has
-  the GTM ID. Still needed: Effer Ventures' own IDs from Codi for CookieYes, Clarity, Leadinfo, the Meta
-  Pixel and LinkedIn, put in `TRACKING`; GA4 and Google Ads added in the GTM container; and the
-  CookieYes set-up listed there. Then run the consent
-  checks on pages.dev before it goes live. The privacy policy already describes all of it.
+- Cookie banner and tracking (see Cookie banner and tracking in section 3): the CookieYes and GTM IDs
+  are in. Still needed:
+  - Effer Ventures' own IDs from Codi for Clarity, Leadinfo, the Meta Pixel and LinkedIn, put in `TRACKING`.
+  - GA4 and Google Ads added in the GTM container and published.
+  - A CookieYes cookie scan once the tags are live, so the Customise switches appear.
+  - The consent checks on effer-ventures.com.
+
+  The privacy policy already describes all of it.
 - Contact: the Cloudflare rate-limiting rule, and Cloudflare Turnstile if spam gets through.
 - SEO: submit `https://effer-ventures.com/sitemap.xml` in Google Search Console. The domain already
   has Google verification records, so someone (probably from the old site) has the property.
