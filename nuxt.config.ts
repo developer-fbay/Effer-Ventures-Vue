@@ -173,7 +173,9 @@ export default defineNuxtConfig({
         { name: 'twitter:image', content: SITE_URL + '/og.png' },
       ],
       link: [
-        { rel: 'icon', type: 'image/svg+xml', href: '/images/triangle.svg' },
+        // The empty space around the triangle (its viewBox) is needed: without it browsers draw a faint line beside it in
+        // the tab. ?v= makes browsers fetch the icon again; raise it if the file changes.
+        { rel: 'icon', type: 'image/svg+xml', href: '/images/triangle.svg?v=2' },
         // iPhone/iPad home-screen icon (180 x 180, the triangle on white); also the logo in the Organization schema
         { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
