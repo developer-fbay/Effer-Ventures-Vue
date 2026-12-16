@@ -42,7 +42,7 @@ const redirects = Object.fromEntries(Object.entries(OLD_PAGES).flatMap(([from, t
 
 // The text under our name in Google and in link previews. The first half is Alex's line (December 2026). Keep it
 // under about 155 characters, or Google cuts it off.
-const DESCRIPTION = 'Effer Ventures provides infrastructure and investment for great companies to become greater, with finance, marketing, HR, recruitment and systems support.'
+const DESCRIPTION = 'We provide infrastructure and investment for great companies to become greater, with finance, marketing, HR, and systems support.'
 
 // Cookie banner and marketing tags: the same set as legendseor.com (Notion: "Alex's feedback", part 3).
 // Fill in Effer Ventures' own IDs from Codi, never the Legends ones; only the ID, not the snippet around
