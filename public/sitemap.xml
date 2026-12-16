@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- The site's pages, for search engines (robots.txt points here). Add a line when a page is added.
-     Use the same address as the page's canonical tag in app.vue, ending in / -->
+<!-- The pages we want in search results (robots.txt points here). Add a line when a page is added.
+     Use the same address as the page's canonical tag in app.vue, ending in /
+     The privacy policy is left out on purpose: it's set to noindex in app.vue -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://effer-ventures.com/</loc></url>
-  <url><loc>https://effer-ventures.com/privacy-policy/</loc></url>
 </urlset>

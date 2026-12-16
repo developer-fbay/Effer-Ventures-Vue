@@ -423,7 +423,8 @@
 <img src="/images/logos/cwct-white.png" alt="Co Work Cape Town" style="display: block; width: auto; height: 36px;">
 </div>
 </div>
-<div class="foot-txt" style="display: flex; flex-direction: column; gap: 6px; align-items: flex-end; text-align: right; font-size: 14px; font-weight: 400;">
+<!-- data-nosnippet: keeps the registration details out of Google's description of us -->
+<div class="foot-txt" data-nosnippet style="display: flex; flex-direction: column; gap: 6px; align-items: flex-end; text-align: right; font-size: 14px; font-weight: 400;">
 <p><a href="mailto:enquiries@effer-ventures.com" style="color: #FFFFFF;">enquiries@effer-ventures.com</a></p>
 <p style="max-width: 460px;">Effer Ventures Limited is registered in England and Wales. No. 13438317. Registered office at Evolution House, Iceni Court, Delft Way, Norwich, Norfolk, England, NR6 6BB.</p>
 </div>
@@ -461,7 +462,7 @@ export default {
     const isPrivacy = !!showPrivacy && /^\/privacy-policy\/?$/.test(path);
     // (every useHead and the status code must come before the await below: Nuxt loses track of the page after it)
     // Canonical tags: each page names its address on effer-ventures.com, so search engines treat
-    // effer-ventures.pages.dev as a copy. They match public/sitemap.xml.
+    // effer-ventures.pages.dev as a copy. The home page's matches public/sitemap.xml.
     if (isHome) {
     useHead({
     link: [{ rel: 'canonical', href: pub.siteUrl + '/' }],
@@ -488,7 +489,9 @@ export default {
     useHead({
     title: 'Privacy policy | Effer Ventures',
     link: [{ rel: 'canonical', href: pub.siteUrl + '/privacy-policy/' }],
-    meta: [{ property: 'og:url', content: pub.siteUrl + '/privacy-policy/' }],
+    // noindex: keeps this page out of Google's results (Alex's request, December 2026). Don't block it in
+    // robots.txt as well: Google has to be able to open the page to see this.
+    meta: [{ property: 'og:url', content: pub.siteUrl + '/privacy-policy/' }, { name: 'robots', content: 'noindex, follow' }],
     });
     // the wording is only loaded on this page, so the home page doesn't carry it
     const { PRIVACY_HTML } = await import('~/data/privacy-policy.js');

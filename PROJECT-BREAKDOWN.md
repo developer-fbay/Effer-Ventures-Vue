@@ -354,7 +354,7 @@ revisited.
   to `/#top`, `/#what` and `/#contact`, the tab title becomes "Privacy policy | Effer Ventures",
   and `mounted()` only sets up the header, menu and footer logos. The wording is loaded only on
   this page (a dynamic import), so the home page doesn't carry it. Its real address ends in a slash
-  (`/privacy-policy/`; Cloudflare redirects the one without), so the links, canonical tag and sitemap use that.
+  (`/privacy-policy/`; Cloudflare redirects the one without), so the links and canonical tag use that.
 - **Live since 9 December 2026** (its effective date), ahead of the cookie banner and tracking:
   the Notion task said to wait for them, but it was put live early on request. The banner and the
   cookie settings link followed on 15 December 2026. Section 9 of the policy also describes Clarity,
@@ -384,7 +384,17 @@ revisited.
   email from the footer, for Google. Its logo is `public/apple-touch-icon.png`.
 - **`public/robots.txt`** allows everything and points to the sitemap. Cloudflare's managed
   robots.txt (a dashboard setting) adds its own block above it that turns away AI training crawlers.
-- **`public/sitemap.xml`** lists the two pages by hand. Add a line when a page is added.
+- **`public/sitemap.xml`** lists the pages we want in search results by hand (only the home page for now).
+  Add a line when a page is added.
+- **What Google shows for us** (Alex's requests, December 2026):
+  - The description is `DESCRIPTION` in `nuxt.config.ts`, built on Alex's line. Google can still pick its
+    own text from the page, so the footer's registration details have `data-nosnippet`: it was showing
+    those for "effer ventures limited".
+  - The privacy policy is `noindex` (`setup()` in `app.vue`) and not in the sitemap. Don't block it in
+    robots.txt, or Google can't see the `noindex`.
+  - The "Bluestones Group" result is an old WordPress page. Its news article already redirects to the home
+    page (`OLD_PAGES`), so the listing goes when Google visits it again, or sooner through Removals in
+    Google Search Console.
 - **`public/apple-touch-icon.png`**: the triangle on white, 180 x 180, for iPhone home screens.
 - The share card (`public/og.png`) and the title and description are in `nuxt.config.ts`.
 
